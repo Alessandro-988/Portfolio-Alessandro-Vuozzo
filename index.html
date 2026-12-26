@@ -4,12 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="referrer" content="no-referrer" />
 <meta name="description" content="Alessandro Vuozzo, laureato in Marketing e Organizzazione d'Impresa. Due tirocini in marketing e comunicazione e un percorso IFTS in Data Analysis per il Marketing in corso. Cerco opportunità junior in Content Creation, Digital Marketing e Data Analysis a Reggio Emilia e provincia, con disponibilità a trasferirmi." />
 <link rel="icon" href="data:," />
 <title>Alessandro Vuozzo · Content Creation, Digital Marketing e Data Analysis</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,650;0,6..72,800;1,6..72,500;1,6..72,650&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#10161e;
@@ -28,6 +26,8 @@
     --soft-rose:#402b28;
     --nav:rgba(16,22,30,.94);
     --shadow:0 18px 45px rgba(0,0,0,.32);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -42,12 +42,12 @@
       radial-gradient(circle at -10% 36%, rgba(20,116,119,.20) 0 210px, transparent 211px),
       var(--bg);
     color:var(--ink);
-    font-family:"Public Sans",system-ui,sans-serif;
+    font-family:var(--sans);
     line-height:1.65;
     overflow-x:hidden;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.05;margin:0;letter-spacing:-.025em}
+  h1,h2,h3{font-family:var(--serif);line-height:1.05;margin:0;letter-spacing:-.025em}
   p{margin:0}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
@@ -67,7 +67,7 @@
     border-bottom:1px solid var(--line);
   }
   .nav-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .nav-name{font-family:"Newsreader",Georgia,serif;font-size:1.28rem;font-weight:800;text-decoration:none;white-space:nowrap}
+  .nav-name{font-family:var(--serif);font-size:1.28rem;font-weight:800;text-decoration:none;white-space:nowrap}
   .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
   .nav-links a{
     min-height:42px;display:inline-flex;align-items:center;
@@ -116,7 +116,7 @@
     padding:14px 0;border-top:1px solid var(--line);
   }
   .profile-areas .num{
-    font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:650;
+    font-family:var(--serif);font-style:italic;font-weight:650;
     color:var(--coral);font-size:1.05rem;line-height:1.5;
   }
   .profile-areas strong{display:block;line-height:1.35}
@@ -134,7 +134,7 @@
   @media (max-width:760px){section{padding:54px 0;scroll-margin-top:118px}}
   .section-head{max-width:780px;margin-bottom:40px}
   .section-head .kicker{
-    font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:650;
+    font-family:var(--serif);font-style:italic;font-weight:650;
     font-size:1.12rem;color:var(--coral);
   }
   .section-head h2{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:800;margin-top:6px}
@@ -182,7 +182,7 @@
     border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);
   }
   .key-data strong{
-    display:block;font-family:"Newsreader",Georgia,serif;font-weight:800;
+    display:block;font-family:var(--serif);font-weight:800;
     font-size:2rem;line-height:1;color:var(--coral);letter-spacing:-.02em;
   }
   .project-card--modena .key-data strong{color:var(--mustard)}
@@ -211,7 +211,7 @@
   }
   .project-card--modena .pc-details summary{color:var(--mustard)}
   .pc-details summary::-webkit-details-marker{display:none}
-  .pc-details summary::after{content:"+";font-family:"Newsreader",Georgia,serif;font-size:1.5rem;line-height:1;flex:none}
+  .pc-details summary::after{content:"+";font-family:var(--serif);font-size:1.5rem;line-height:1;flex:none}
   .pc-details[open] summary::after{content:"–"}
   .pc-details-body{padding-top:14px;display:grid;gap:18px}
   .demo-note{
@@ -285,7 +285,7 @@
     font-weight:800;color:var(--coral);font-size:.85rem;line-height:1.4;letter-spacing:.03em;
   }
   .content-card .mine-top::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--mustard);transform:rotate(12deg)}
-  .content-head h4{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;line-height:1.12;letter-spacing:-.02em;margin:0}
+  .content-head h4{font-family:var(--serif);font-size:1.5rem;line-height:1.12;letter-spacing:-.02em;margin:0}
   .content-channel{margin:6px 0 0;font-size:.82rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
   .content-group--netribe .content-channel{color:var(--blue)}
   .content-card button.img-link{
@@ -312,9 +312,9 @@
   /* Percorso */
   .path-list{border-top:1px solid var(--line)}
   .path-item{display:grid;grid-template-columns:205px minmax(0,1fr);gap:38px;padding:32px 0;border-bottom:1px solid var(--line)}
-  .path-when{font-family:"Newsreader",Georgia,serif;font-size:1.2rem;font-weight:800;line-height:1.3}
+  .path-when{font-family:var(--serif);font-size:1.2rem;font-weight:800;line-height:1.3}
   .path-when .path-type{
-    display:inline-block;margin-top:9px;font-family:"Public Sans",sans-serif;
+    display:inline-block;margin-top:9px;font-family:var(--sans);
     font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
     color:var(--coral);border:1.5px solid var(--coral);border-radius:999px;padding:4px 11px;
   }
@@ -389,12 +389,13 @@
     color:var(--muted);font-size:.93rem;font-weight:650;
   }
   footer strong{color:var(--ink)}
+  .footer-privacy{flex-basis:100%;font-size:.86rem;font-weight:500}
 
   /* Galleria pagine */
   .lightbox{position:fixed;inset:0;z-index:60;display:none;background:#0a0f16;color:#f1f4f7}
   .lightbox.open{display:flex;flex-direction:column}
   .lb-head{display:flex;align-items:center;gap:14px;padding:14px 18px;flex-wrap:wrap}
-  .lb-title{font-family:"Newsreader",Georgia,serif;font-size:1.3rem;font-weight:800;margin-right:auto}
+  .lb-title{font-family:var(--serif);font-size:1.3rem;font-weight:800;margin-right:auto}
   .lb-count{font-weight:800;opacity:.85;font-variant-numeric:tabular-nums}
   .lb-btn{min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);
     background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
@@ -463,7 +464,7 @@
         </ul>
         <div class="hero-links profile-links">
           <a href="mailto:vuozzo.alessandrolav@gmail.com">Scrivimi un'email</a>
-          <a href="https://www.linkedin.com/in/alessandro-vuozzo988" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/in/alessandro-vuozzo988" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </aside>
     </header>
@@ -472,12 +473,12 @@
       <div class="section-head">
         <span class="kicker">01 · Cosa ho realizzato</span>
         <h2 id="progetti-title">Progetti</h2>
-        <p>Uno in azienda, uno di gruppo all'IFTS. Problema, mio contributo e numeri chiave in ogni scheda; i dettagli completi si aprono sotto.</p>
+        <p>Uno in azienda, uno durante l'IFTS. Problema, mio contributo e numeri chiave in ogni scheda; i dettagli completi si aprono sotto.</p>
       </div>
 
       <div class="projects">
         <article class="project-card project-card--featured" id="progetto-linkedin-analytics">
-          <a class="pc-cover" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener" aria-label="Guarda su YouTube il video demo di LinkedIn Analytics">
+          <a class="pc-cover" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer" aria-label="Guarda su YouTube il video demo di LinkedIn Analytics">
             <img src="assets/video-linkedin-analytics.jpg" alt="Copertina del video demo di LinkedIn Analytics: follower, pubblico e post in una sola web app" width="1280" height="720" />
             <span class="stamp coral">In azienda</span>
             <span class="pc-cover-label">▶ Video demo su YouTube ↗</span>
@@ -505,7 +506,7 @@
             <p class="pc-insight"><strong>Cosa emergeva:</strong> i post con testo e carosello rendevano meglio di quelli con testo e video o di solo testo.</p>
 
             <div class="pc-actions">
-              <a class="primary" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener">▶ Guarda il video ↗</a>
+              <a class="primary" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer">▶ Guarda il video ↗</a>
               <button type="button" data-doc="poc">Proof of Concept <small>14 pagine</small></button>
               <button type="button" data-doc="tour">Tour della demo <small>8 pagine</small></button>
             </div>
@@ -845,7 +846,7 @@
                 <p class="what">Python (basi) + AI</p>
                 <span class="skill-tags"><span class="skill-tag">Aziendale</span></span>
               </div>
-              <p class="where">Decisioni su dati, analisi e grafici mie; AI per codice ed elaborazione nella web app LinkedIn Analytics. <a href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener">Demo video ↗</a></p>
+              <p class="where">Decisioni su dati, analisi e grafici mie; AI per codice ed elaborazione nella web app LinkedIn Analytics. <a href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer">Demo video ↗</a></p>
             </li>
             <li>
               <div class="skill-top">
@@ -904,7 +905,7 @@
       <p><a class="contact-mail" href="mailto:vuozzo.alessandrolav@gmail.com">vuozzo.alessandrolav@gmail.com</a></p>
       <div class="hero-links">
         <a href="mailto:vuozzo.alessandrolav@gmail.com">Scrivimi un'email</a>
-        <a href="https://www.linkedin.com/in/alessandro-vuozzo988" target="_blank" rel="noopener">Contattami su LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/alessandro-vuozzo988" target="_blank" rel="noopener noreferrer">Contattami su LinkedIn ↗</a>
       </div>
     </section>
   </main>
@@ -913,6 +914,7 @@
     <footer>
       <span><strong>Alessandro Vuozzo</strong> · Reggio Emilia</span>
       <span>Content Creation · Digital Marketing · Data Analysis</span>
+      <span class="footer-privacy">Questo sito non usa cookie di profilazione né strumenti di analytics. I link esterni, come YouTube e LinkedIn, si aprono solo se li selezioni.</span>
     </footer>
   </div>
 
