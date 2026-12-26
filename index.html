@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Alessandro Vuozzo, laureato in Marketing e Organizzazione d'Impresa. Due tirocini in marketing e comunicazione e un percorso IFTS in Data Analysis per il Marketing in corso. Cerco opportunità junior in Content Creation, Digital Marketing e Data Analysis a Reggio Emilia e provincia, con disponibilità a trasferirmi." />
+<link rel="icon" href="data:," />
+<title>Alessandro Vuozzo · Content Creation, Digital Marketing e Data Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,650;0,6..72,800;1,6..72,500;1,6..72,650&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#10161e;
+    --paper:#18212c;
+    --paper-2:#1d2835;
+    --ink:#f1f4f7;
+    --muted:#bcc7d1;
+    --line:#334252;
+    --coral:#ff8a70;
+    --coral-deep:#e85d3f;
+    --teal:#62c4c2;
+    --mustard:#efbd55;
+    --blue:#8db5e8;
+    --soft-blue:#22344a;
+    --soft-teal:#1d3a3b;
+    --soft-rose:#402b28;
+    --nav:rgba(16,22,30,.94);
+    --shadow:0 18px 45px rgba(0,0,0,.32);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 94% -2%, rgba(49,95,158,.28) 0 260px, transparent 261px),
+      radial-gradient(circle at -10% 36%, rgba(20,116,119,.20) 0 210px, transparent 211px),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans",system-ui,sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.05;margin:0;letter-spacing:-.025em}
+  p{margin:0}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+  .skip-link{
+    position:absolute;left:16px;top:-60px;z-index:50;
+    background:var(--ink);color:var(--bg);font-weight:800;
+    padding:10px 18px;border-radius:999px;text-decoration:none;transition:top .15s ease;
+  }
+  .skip-link:focus{top:12px}
+
+  /* Navigazione */
+  .nav{
+    position:sticky;top:0;z-index:20;
+    background:var(--nav);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .nav-name{font-family:"Newsreader",Georgia,serif;font-size:1.28rem;font-weight:800;text-decoration:none;white-space:nowrap}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{
+    min-height:42px;display:inline-flex;align-items:center;
+    padding:8px 13px;border-radius:999px;text-decoration:none;
+    font-size:.93rem;font-weight:700;color:var(--muted);
+  }
+  .nav-links a:hover{background:var(--paper);color:var(--ink)}
+  .nav-links a.active{background:var(--paper-2);color:var(--coral)}
+  @media (max-width:760px){
+    .nav-inner{flex-direction:column;align-items:flex-start;gap:2px;padding-block:10px 8px;min-height:0}
+    .nav-name{font-size:1.14rem}
+    .nav-links{justify-content:flex-start;margin-left:-11px}
+    .nav-links a{min-height:40px;padding:7px 10px;font-size:.9rem}
+  }
+
+  /* Apertura */
+  .hero{
+    display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);
+    gap:clamp(32px,5vw,64px);align-items:start;
+    padding:64px 0 30px;
+  }
+  @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:46px}}
+  .hero h1{font-size:clamp(3rem,7.5vw,5.6rem);font-weight:800}
+  .hero h1 em{font-weight:650;color:var(--coral);white-space:nowrap}
+  .hero-copy{margin-top:26px;max-width:42rem;font-size:clamp(1.06rem,2vw,1.22rem);line-height:1.68;color:var(--muted)}
+  .hero-copy + .hero-copy{margin-top:16px}
+  .hero-copy strong{color:var(--ink)}
+  .hero-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .hero-links a{
+    min-height:50px;display:inline-flex;align-items:center;gap:9px;
+    padding:12px 21px;border-radius:999px;text-decoration:none;font-weight:800;
+    border:1.5px solid var(--ink);transition:transform .15s ease,background .15s ease;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .hero-links a:first-child{background:var(--coral-deep);border-color:var(--coral-deep);color:#fff}
+  .hero-links a:hover{transform:translateY(-2px)}
+  .profile-panel{
+    background:var(--paper);border:1px solid var(--line);border-radius:26px;
+    padding:28px 28px 24px;box-shadow:var(--shadow);margin-top:10px;
+  }
+  @media (max-width:900px){.profile-panel{margin-top:0;max-width:560px}}
+  .profile-panel h2{font-size:1.45rem}
+  .profile-areas{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:0}
+  .profile-areas li{
+    display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;
+    padding:14px 0;border-top:1px solid var(--line);
+  }
+  .profile-areas .num{
+    font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:650;
+    color:var(--coral);font-size:1.05rem;line-height:1.5;
+  }
+  .profile-areas strong{display:block;line-height:1.35}
+  .profile-areas span{color:var(--muted);font-size:.94rem;line-height:1.5}
+  .profile-availability{
+    margin-top:6px;padding-top:16px;border-top:1px dashed var(--line);
+    display:grid;gap:8px;font-size:.97rem;
+  }
+  .profile-availability p{color:var(--muted)}
+  .profile-availability strong{color:var(--ink)}
+
+  /* Sezioni */
+  section{padding:72px 0;scroll-margin-top:84px}
+  @media (max-width:760px){section{padding:54px 0;scroll-margin-top:118px}}
+  .section-head{max-width:780px;margin-bottom:40px}
+  .section-head .kicker{
+    font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:650;
+    font-size:1.12rem;color:var(--coral);
+  }
+  .section-head h2{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:800;margin-top:6px}
+  .section-head p{margin-top:15px;color:var(--muted);font-size:1.07rem;max-width:44rem}
+
+  /* Progetti */
+  #progetti{padding-top:44px}
+  .projects{display:grid;gap:36px}
+  .project{
+    background:var(--paper);border:1px solid var(--line);border-radius:30px;
+    box-shadow:var(--shadow);padding:clamp(22px,4vw,38px);
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"head head" "media body" "foot foot";
+    column-gap:clamp(24px,4vw,44px);row-gap:26px;align-items:start;
+  }
+  .project--featured{
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    border-color:rgba(255,138,112,.55);
+  }
+  @media (max-width:900px){
+    .project,.project--featured{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "media" "body" "foot";row-gap:20px}
+  }
+  .project-head{grid-area:head;min-width:0}
+  .stamp{
+    display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    padding:6px 12px;border:1.5px solid currentColor;border-radius:999px;
+  }
+  .stamp.coral{color:var(--coral);background:var(--soft-rose)}
+  .stamp.mustard{color:var(--mustard);background:#3d321b}
+  .project-head h3{font-size:clamp(2rem,4.5vw,2.8rem);margin-top:16px}
+  .project--featured .project-head h3{font-size:clamp(2.3rem,5vw,3.3rem)}
+  .project-head .where{font-weight:700;color:var(--muted);margin-top:7px;max-width:52rem}
+  .project-media{grid-area:media;display:grid;gap:14px;min-width:0;align-content:start}
+  .project-main{
+    position:relative;display:block;width:100%;aspect-ratio:16/9;
+    border-radius:19px;overflow:hidden;border:1px solid var(--line);
+    background:#101c33;padding:0;cursor:pointer;font:inherit;text-align:left;
+  }
+  .project-main img{width:100%;height:100%;object-fit:cover;display:block}
+  .video-cover{cursor:default}
+  .video-fallback a{
+    min-height:56px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:1.02rem;
+    background:var(--coral-deep);color:#fff;transition:transform .15s ease;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .video-fallback a:hover{transform:translateY(-2px)}
+  .video-fallback a:active{transform:translateY(0)}
+  .video-label{
+    position:absolute;left:14px;bottom:14px;background:rgba(16,22,30,.86);color:#fff;
+    font-size:.86rem;font-weight:800;padding:8px 14px;border-radius:999px;max-width:calc(100% - 28px);
+  }
+  .project-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .thumb{margin:0;min-width:0}
+  .thumb-btn{
+    display:block;width:100%;padding:0;background:none;cursor:pointer;font:inherit;
+    border-radius:15px;overflow:hidden;border:1px solid var(--line);
+    transition:transform .15s ease;
+  }
+  .thumb-btn:hover{transform:translateY(-2px)}
+  .thumb img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+  .thumb figcaption{margin-top:8px;font-size:.87rem;font-weight:700;color:var(--muted)}
+  .project-body{grid-area:body;min-width:0}
+  .demo-note{
+    margin:0 0 20px;background:var(--soft-blue);border:1.5px solid var(--blue);
+    border-radius:16px;padding:15px 18px;font-weight:750;font-size:1.01rem;line-height:1.55;
+  }
+  .pfr{display:grid;gap:17px}
+  .pfr h4{margin:0 0 5px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+  .pfr p{color:var(--muted);font-size:1.02rem}
+  .pfr p + p{margin-top:10px}
+  .pfr ul{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:7px;color:var(--muted)}
+  .pfr li{position:relative;padding-left:20px}
+  .pfr li::before{content:"";position:absolute;left:0;top:.58em;width:8px;height:8px;border-radius:2px;background:var(--mustard);transform:rotate(12deg)}
+  .pfr strong{color:var(--ink)}
+  .mine-box{background:var(--soft-rose);border-radius:16px;padding:16px 18px}
+  .mine-box p{color:var(--ink)}
+  .mine-box ul{color:var(--ink)}
+  .app-sections{margin-top:14px}
+  .app-sections .label{font-weight:800;color:var(--ink);font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+  .chips li{
+    font-size:.85rem;font-weight:800;padding:6px 12px;border-radius:999px;
+    background:var(--soft-blue);color:var(--blue);
+  }
+  .project:nth-child(2) .chips li{background:#3d321b;color:var(--mustard)}
+  .project-foot{
+    grid-area:foot;display:flex;align-items:center;justify-content:space-between;
+    gap:14px 28px;flex-wrap:wrap;padding-top:20px;border-top:1px dashed var(--line);
+  }
+  .project-actions{display:flex;flex-wrap:wrap;gap:11px}
+  .project-actions button{
+    min-height:50px;display:inline-flex;align-items:center;gap:9px;
+    padding:12px 19px;border-radius:999px;font-weight:800;
+    font-size:.97rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+    cursor:pointer;font-family:inherit;transition:transform .15s ease;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .project-actions button:hover{transform:translateY(-2px)}
+  .project-actions .primary{background:var(--ink);color:var(--bg)}
+  .project-actions small{font-weight:650;opacity:.72}
+  .project-foot .gallery-hint{color:var(--muted);font-size:.9rem;font-weight:650;max-width:20rem}
+  .project-foot .honest{
+    color:var(--ink);background:var(--paper-2);border:1px solid var(--line);
+    border-radius:14px;padding:12px 16px;font-size:.92rem;font-weight:650;line-height:1.55;max-width:27rem;
+  }
+  /* Contenuti realizzati */
+  .content-groups{display:grid;gap:54px}
+  .content-group-head{display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+  .content-group-head .group-dot{flex:none;width:15px;height:15px;border-radius:50%;background:var(--paper);border:4px solid var(--teal)}
+  .content-group--netribe .group-dot{border-color:var(--blue)}
+  .content-group-head h3{font-size:clamp(1.7rem,3.6vw,2.25rem);letter-spacing:.01em}
+  .content-group-head .group-rule{flex:1;min-width:24px;border-top:2px dashed var(--line)}
+  .content-group-head .group-count{
+    flex:none;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;
+    background:var(--paper);text-align:center;
+  }
+  @media (max-width:560px){
+    .content-groups{gap:44px}
+    .content-group-head{gap:12px;margin-bottom:20px}
+    .content-group-head .group-rule{display:none}
+  }
+  .content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch}
+  @media (max-width:820px){.content-grid{grid-template-columns:1fr;gap:22px}}
+  .content-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:26px;
+    box-shadow:0 10px 30px rgba(0,0,0,.22);
+    padding:22px;display:flex;flex-direction:column;
+  }
+  @media (max-width:560px){.content-card{padding:18px}}
+  .content-head{display:grid;gap:13px;align-content:start;min-height:132px}
+  @media (max-width:820px){.content-head{min-height:0}}
+  .content-card .mine-top{
+    margin:0;justify-self:start;display:inline-flex;align-items:center;gap:8px;
+    padding:5px 13px;background:transparent;
+    border:1.5px solid var(--coral);border-radius:999px;
+    font-weight:800;color:var(--coral);font-size:.85rem;line-height:1.4;letter-spacing:.03em;
+  }
+  .content-card .mine-top::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--mustard);transform:rotate(12deg)}
+  .content-head h4{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;line-height:1.12;letter-spacing:-.02em;margin:0}
+  .content-channel{margin:6px 0 0;font-size:.82rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
+  .content-group--netribe .content-channel{color:var(--blue)}
+  .content-card button.img-link{
+    margin-top:18px;width:100%;height:450px;padding:20px;
+    display:grid;place-items:center;
+    border:1px solid var(--line);border-radius:18px;
+    background:var(--soft-teal);cursor:zoom-in;font:inherit;overflow:hidden;
+  }
+  .content-group--netribe button.img-link{background:var(--soft-blue)}
+  @media (max-width:560px){.content-card button.img-link{height:400px;padding:16px}}
+  .content-card button.img-link img{
+    max-width:100%;max-height:408px;width:auto;height:auto;display:block;
+    object-fit:contain;min-height:0;
+    border-radius:10px;border:1px solid var(--line);
+    box-shadow:0 12px 28px rgba(0,0,0,.3);
+    transition:transform .18s ease;
+  }
+  .content-card button.img-link:hover img{transform:scale(1.015)}
+  @media (max-width:560px){.content-card button.img-link img{max-height:366px}}
+  .content-body{padding-top:18px;display:flex;flex-direction:column;flex:1}
+  .content-body p{color:var(--muted)}
+  .content-card .zoom-hint{margin-top:auto;padding-top:16px;color:var(--coral);font-size:.89rem;font-weight:800}
+
+  /* Percorso */
+  .path-list{border-top:1px solid var(--line)}
+  .path-item{display:grid;grid-template-columns:205px minmax(0,1fr);gap:38px;padding:32px 0;border-bottom:1px solid var(--line)}
+  .path-when{font-family:"Newsreader",Georgia,serif;font-size:1.2rem;font-weight:800;line-height:1.3}
+  .path-when .path-type{
+    display:inline-block;margin-top:9px;font-family:"Public Sans",sans-serif;
+    font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--coral);border:1.5px solid var(--coral);border-radius:999px;padding:4px 11px;
+  }
+  .path-main h3{font-size:clamp(1.55rem,3vw,2.05rem)}
+  .path-place{margin-top:5px;font-weight:800;color:var(--teal)}
+  .path-story{margin-top:13px;max-width:46rem;display:grid;gap:10px}
+  .path-story p{color:var(--muted);font-size:1.03rem}
+  .path-main .project-link{
+    display:inline-flex;align-items:center;min-height:42px;margin-top:10px;
+    font-weight:800;color:var(--coral);text-underline-offset:4px;
+  }
+  @media (max-width:700px){
+    .path-item{grid-template-columns:1fr;gap:14px;padding:27px 0}
+    .path-when .path-type{margin:0 0 0 10px;vertical-align:2px}
+  }
+
+  /* Competenze */
+  .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+  .skill-area{
+    background:var(--paper);border:1px solid var(--line);border-radius:24px;
+    padding:28px 24px 14px;box-shadow:0 10px 30px rgba(0,0,0,.22);
+  }
+  .skill-area h3{font-size:1.72rem;line-height:1.12}
+  .skill-area .area-intro{margin-top:10px;color:var(--muted);font-size:.96rem;line-height:1.6;font-weight:500}
+  .skill-list{margin:20px 0 0;padding:0;list-style:none}
+  .skill-list li{padding:16px 0;border-top:1px solid var(--line)}
+  .skill-list .what{font-weight:800;line-height:1.35;font-size:1.02rem}
+  .skill-list .where{margin-top:5px;color:var(--muted);font-size:.96rem;line-height:1.6}
+  .skill-tag{
+    display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;
+    font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;
+    background:var(--soft-teal);color:var(--teal);
+  }
+  .skill-tag--project{background:#3d321b;color:var(--mustard)}
+  .skill-tag--learning{background:transparent;border:1.5px dashed var(--coral);color:var(--coral);padding:2px 9px}
+  .skill-list li.skill-item--featured{
+    border-top:none;background:var(--soft-blue);border-radius:18px;
+    padding:18px;margin:0 -6px 4px;
+  }
+  .skill-item--featured .skill-tag{background:var(--paper);color:var(--blue)}
+  .skill-item--featured .what{font-size:1.12rem}
+  .skill-item--featured .where{color:var(--ink);opacity:.88}
+  .skill-list li.skill-item--secondary{padding-block:13px}
+  .skill-item--secondary .what{font-size:.96rem;font-weight:750;color:var(--muted)}
+  .skill-item--secondary .where{font-size:.92rem}
+  .demo-link{
+    margin-top:14px;min-height:46px;display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.94rem;
+    background:var(--ink);color:var(--bg);transition:transform .15s ease;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .demo-link:hover{transform:translateY(-2px)}
+  .skill-note{
+    padding:14px 0 12px;border-top:1px dashed var(--line);
+    color:var(--muted);font-size:.88rem;line-height:1.55;
+  }
+  .skill-tools{
+    margin-top:26px;display:flex;align-items:baseline;gap:10px 22px;flex-wrap:wrap;
+    color:var(--muted);font-weight:650;font-size:1.02rem;
+  }
+  .skill-tools strong{color:var(--ink)}
+  @media (max-width:900px){.skills{grid-template-columns:1fr;gap:20px}}
+  .languages{
+    margin-top:30px;background:var(--soft-teal);border:1px solid var(--line);border-radius:22px;
+    padding:24px 28px;display:flex;align-items:baseline;gap:14px 36px;flex-wrap:wrap;
+  }
+  .languages h3{font-size:1.55rem}
+  .languages ul{margin:0;padding:0;list-style:none;display:flex;gap:10px 30px;flex-wrap:wrap;color:var(--muted);font-weight:650}
+  .languages strong{color:var(--ink)}
+
+  /* Contatti e chiusura */
+  .closing{
+    margin:26px 0 54px;background:var(--paper);border:1px solid var(--line);
+    border-radius:30px;padding:clamp(34px,6vw,58px);text-align:center;box-shadow:var(--shadow);
+    scroll-margin-top:84px;
+  }
+  @media (max-width:760px){.closing{scroll-margin-top:118px}}
+  .closing h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+  .closing p{margin:16px auto 0;max-width:38rem;color:var(--muted);font-size:1.05rem}
+  .closing .contact-mail{font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+  .closing .hero-links{justify-content:center}
+  footer{
+    border-top:1px solid var(--line);padding:26px 0 38px;
+    display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;
+    color:var(--muted);font-size:.93rem;font-weight:650;
+  }
+  footer strong{color:var(--ink)}
+
+  /* Galleria pagine */
+  .lightbox{position:fixed;inset:0;z-index:60;display:none;background:#0a0f16;color:#f1f4f7}
+  .lightbox.open{display:flex;flex-direction:column}
+  .lb-head{display:flex;align-items:center;gap:14px;padding:14px 18px;flex-wrap:wrap}
+  .lb-title{font-family:"Newsreader",Georgia,serif;font-size:1.3rem;font-weight:800;margin-right:auto}
+  .lb-count{font-weight:800;opacity:.85;font-variant-numeric:tabular-nums}
+  .lb-btn{min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);
+    background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+  .lb-btn:hover{background:rgba(255,255,255,.14)}
+  .lb-btn:disabled{opacity:.35;cursor:default}
+  .lb-stage{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:6px 18px}
+  .lb-stage img{max-width:min(1180px,100%);max-height:100%;width:auto;height:auto;display:block;border-radius:10px;
+    box-shadow:0 22px 60px rgba(0,0,0,.5);cursor:zoom-in;background:#fff}
+  .lb-stage.zoomed{place-items:start center}
+  .lb-stage.zoomed img{max-width:none;max-height:none;width:min(1900px,220%);cursor:zoom-out}
+  .lb-nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px 4px}
+  .lb-thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    scrollbar-width:thin}
+  .lb-thumb{flex:none;width:84px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#222;cursor:pointer}
+  .lb-thumb img{width:100%;height:52px;object-fit:cover;display:block}
+  .lb-thumb[aria-current="true"]{border-color:var(--mustard)}
+  .lb-thumb span{display:block;font-size:.72rem;font-weight:800;padding:3px 0;color:#fff}
+  body.lb-lock{overflow:hidden}
+  @media (max-width:640px){.lb-title{font-size:1.05rem;width:100%}.lb-stage{padding-inline:10px}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#progetti">Vai ai progetti</a>
+  <nav class="nav" aria-label="Navigazione principale">
+    <div class="wrap nav-inner">
+      <a class="nav-name" href="#inizio">Alessandro Vuozzo</a>
+      <div class="nav-links">
+        <a href="#progetti">Progetti</a>
+        <a href="#contenuti">Contenuti</a>
+        <a href="#percorso">Percorso</a>
+        <a href="#competenze">Competenze</a>
+        <a href="#contatti">Contatti</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero" id="inizio">
+      <div>
+        <h1>Ciao, sono<br /><em>Alessandro.</em></h1>
+        <p class="hero-copy">Sono laureato in <strong>Marketing e Organizzazione d'Impresa</strong> e ho maturato due esperienze di tirocinio in ambito marketing e comunicazione, occupandomi di creazione di contenuti, attività digitali e analisi delle performance. Sto completando un percorso IFTS in Data Analysis per il Marketing, dove sto approfondendo strumenti e metodologie per l'analisi e la visualizzazione dei dati.</p>
+        <p class="hero-copy"><strong>Cerco opportunità junior</strong> in Content Creation, Digital Marketing e Data Analysis. Valuto sia inserimenti lavorativi sia percorsi di stage, preferibilmente a Reggio Emilia e provincia, con disponibilità a trasferirmi.</p>
+        <div class="hero-links">
+          <a href="#progetti">Guarda i progetti ↓</a>
+          <a href="mailto:vuozzo.alessandrolav@gmail.com">Scrivimi un'email</a>
+          <a href="https://www.linkedin.com/in/alessandro-vuozzo988" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <aside class="profile-panel" aria-label="Il mio profilo in sintesi">
+        <h2>Il mio profilo</h2>
+        <ul class="profile-areas">
+          <li>
+            <span class="num" aria-hidden="true">01</span>
+            <div><strong>Content Creation</strong><span>Comunicazione digitale e contenuti per canali esterni e interni.</span></div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">02</span>
+            <div><strong>Digital Marketing</strong><span>Attività di analisi, ricerca di mercato e pianificazione.</span></div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">03</span>
+            <div><strong>Data Analysis</strong><span>Analisi e visualizzazione dei dati a supporto delle decisioni.</span></div>
+          </li>
+        </ul>
+        <div class="profile-availability">
+          <p><strong>Cerco:</strong> ruolo junior o stage con concrete possibilità di inserimento.</p>
+          <p><strong>Zona:</strong> Reggio Emilia e provincia, disponibile a trasferirmi.</p>
+        </div>
+      </aside>
+    </header>
+
+    <section id="progetti" aria-labelledby="progetti-title">
+      <div class="section-head">
+        <span class="kicker">01 · Cosa ho realizzato</span>
+        <h2 id="progetti-title">Progetti</h2>
+        <p>Due lavori recenti: uno nato durante un tirocinio in azienda, l'altro un project work di gruppo dell'IFTS. Per ciascuno racconto da dove nasce, il problema che affrontava, il mio lavoro e a cosa è servito.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project project--featured" id="progetto-linkedin-analytics">
+          <div class="project-head">
+            <span class="stamp coral">Progetto principale · esperienza in azienda</span>
+            <h3>LinkedIn Analytics</h3>
+            <p class="where">Content Editor &amp; Data Analyst – NETRIBE GROUP, settembre–novembre 2026</p>
+          </div>
+          <div class="project-media">
+            <div class="project-main video-cover">
+              <img src="assets/video-linkedin-analytics.jpg" alt="Copertina del video demo di LinkedIn Analytics: follower, pubblico e post in una sola web app" width="1280" height="720" />
+            </div>
+            <p class="video-fallback">
+              <a href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener">▶ Guarda su YouTube ↗</a>
+            </p>
+            <div class="project-thumbs">
+              <figure class="thumb">
+                <button class="thumb-btn" type="button" data-doc="poc" aria-label="Sfoglia le 14 pagine del Proof of Concept di LinkedIn Analytics">
+                  <img src="assets/preview-proof-of-concept.jpg" alt="Copertina di LinkedIn Analytics, Proof of Concept" width="1280" height="720" loading="lazy" />
+                </button>
+                <figcaption>Proof of Concept · sfoglia le 14 pagine</figcaption>
+              </figure>
+              <figure class="thumb">
+                <button class="thumb-btn" type="button" data-doc="tour" aria-label="Sfoglia le 8 pagine del Tour della demo di LinkedIn Analytics">
+                  <img src="assets/preview-tour-demo.jpg" alt="Copertina di LinkedIn Analytics, Tour della demo" width="1280" height="720" loading="lazy" />
+                </button>
+                <figcaption>Tour della demo · sfoglia le 8 pagine</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="project-body">
+            <p class="demo-note">Nota sulla privacy: i dati mostrati nel video e nei documenti sono simulati e le aziende sono fittizie. La web app è identica a quella originale.</p>
+            <div class="pfr">
+              <div>
+                <h4>Da dove nasce</h4>
+                <p>Durante il tirocinio in NETRIBE GROUP, mentre l'azienda rinnovava la propria identità visiva, avevo anche il compito di seguire l'andamento delle quattro pagine LinkedIn del Gruppo.</p>
+              </div>
+              <div>
+                <h4>Il problema</h4>
+                <p>LinkedIn esporta i dati separatamente, per pagina e per periodo. A ogni rilevazione dovevo allineare manualmente diversi file Excel: confrontare pagine e periodi richiedeva tempo, e senza un archivio ordinato lo storico andava perso.</p>
+              </div>
+              <div>
+                <h4>Il mio lavoro</h4>
+                <div class="mine-box">
+                  <p>Ho sviluppato autonomamente una web app locale in Python, con Streamlit, Pandas e Plotly. Gli strumenti di AI mi hanno supportato in alcune attività di grafica ed elaborazione; le scelte su quali dati analizzare, sulle funzionalità e sulla loro presentazione sono state mie.</p>
+                </div>
+                <div class="app-sections">
+                  <p class="label">Le sei sezioni dell'app:</p>
+                  <ul class="chips">
+                    <li>Follower</li><li>Pubblico</li><li>Post e contenuti</li>
+                    <li>Confronto tra periodi</li><li>Andamento storico</li><li>Analisi riepilogativa</li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <h4>A cosa è servito</h4>
+                <p>La web app riunisce le rilevazioni in un unico posto: permette di confrontare pagine e periodi, seguire l'andamento nel tempo ed esportare riepiloghi in Excel, senza rifare ogni volta l'allineamento manuale dei file.</p>
+              </div>
+            </div>
+          </div>
+          <div class="project-foot">
+            <div class="project-actions">
+              <button class="primary" type="button" data-doc="poc">Sfoglia il Proof of Concept <small>14 pagine</small></button>
+              <button type="button" data-doc="tour">Sfoglia il Tour della demo <small>8 pagine</small></button>
+            </div>
+            <p class="gallery-hint">Tutte le pagine si sfogliano qui nel sito, con zoom per leggere i dettagli.</p>
+          </div>
+        </article>
+
+        <article class="project" id="progetto-modena-food-boutique">
+          <div class="project-head">
+            <span class="stamp mustard">Project work formativo · lavoro di gruppo</span>
+            <h3>Modena Food Boutique</h3>
+            <p class="where">Project work IFTS 2026 – Eccellenze Emiliane, a casa tua – caso studio di un e-commerce food premium</p>
+          </div>
+          <div class="project-media">
+            <button class="project-main" type="button" data-doc="modena-pres" aria-label="Sfoglia le 22 pagine della presentazione del project work Modena Food Boutique">
+              <img src="assets/preview-modena-cover.jpg" alt="Copertina della presentazione Modena Food Boutique: Eccellenze Emiliane, a casa tua, con il Duomo di Modena e prodotti tipici" width="1280" height="720" loading="lazy" />
+              <span class="video-label">Presentazione del project work · sfoglia le 22 pagine</span>
+            </button>
+            <div class="project-thumbs">
+              <figure class="thumb">
+                <button class="thumb-btn" type="button" data-doc="modena-pres" aria-label="Sfoglia la presentazione Modena Food Boutique, inclusa la dashboard KPI">
+                  <img src="assets/preview-modena-dashboard.jpg" alt="Pagina della presentazione con la dashboard KPI: analisi del fatturato delle campagne" width="1280" height="720" loading="lazy" />
+                </button>
+                <figcaption>Dashboard Power BI delle campagne</figcaption>
+              </figure>
+              <figure class="thumb">
+                <button class="thumb-btn" type="button" data-doc="modena-pres" aria-label="Sfoglia la presentazione Modena Food Boutique, inclusi gli esempi di campagna">
+                  <img src="assets/preview-modena-campagna.jpg" alt="Pagina della presentazione con la campagna Il Club del Lambrusco" width="1280" height="720" loading="lazy" />
+                </button>
+                <figcaption>Una delle campagne ideate</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="pfr">
+              <div>
+                <h4>Da dove nasce</h4>
+                <p>Lavoro di gruppo svolto durante il percorso IFTS su un caso studio individuato da noi, non un progetto commissionato dall'azienda: Modena Food Boutique, e-commerce di specialità alimentari emiliane.</p>
+              </div>
+              <div>
+                <h4>Il problema</h4>
+                <p>L'obiettivo progettuale era avvicinare il negozio online ai clienti più giovani senza indebolire il legame con la tradizione. Dovevamo capire cosa cercano i 18–30enni e cosa li frena nell'acquistare prodotti tipici online.</p>
+              </div>
+              <div>
+                <h4>Il mio lavoro</h4>
+                <div class="mine-box">
+                  <p>Il mio contributo diretto ha riguardato:</p>
+                  <ul>
+                    <li>analisi dei concorrenti e del contesto, con PEST e SWOT;</li>
+                    <li>definizione della buyer persona;</li>
+                    <li>costruzione del Customer Journey del giovane cliente;</li>
+                    <li>contributo alle proposte di marketing e comunicazione.</li>
+                  </ul>
+                </div>
+                <p style="margin-top:12px">Le dashboard Power BI, il database MySQL su vendite e clienti e le proposte di campagna sono stati sviluppati insieme al gruppo.</p>
+              </div>
+              <div>
+                <h4>Conclusioni del project work</h4>
+                <p>Indicazioni emerse dal lavoro, non risultati commerciali conseguiti da un'azienda:</p>
+                <ul>
+                  <li>ai 18–30 la qualità da sola non basta: i prodotti devono essere facili da capire e ordinare;</li>
+                  <li>la pasta e i pasti in compagnia sono buoni spunti per le campagne;</li>
+                  <li>newsletter e contenuti che spiegano i prodotti possono far tornare i clienti.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="project-foot">
+            <div class="project-actions">
+              <button class="primary" type="button" data-doc="modena-pres">Sfoglia la presentazione <small>22 pagine</small></button>
+              <button type="button" data-doc="modena-rel">Sfoglia la relazione <small>13 pagine</small></button>
+            </div>
+            <p class="honest">Nota: i dati mostrati nel project work sono simulati e servono a presentare il metodo di analisi.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contenuti" aria-labelledby="contenuti-title">
+      <div class="section-head">
+        <span class="kicker">02 · Esempi dai tirocini</span>
+        <h2 id="contenuti-title">Contenuti che ho realizzato</h2>
+        <p>Una selezione di contenuti realizzati durante le esperienze in NETRIBE GROUP e Tech-Up Accelerator. L'etichetta in testa a ogni scheda indica il mio contributo.</p>
+      </div>
+      <div class="content-groups">
+        <div class="content-group content-group--netribe">
+          <div class="content-group-head">
+            <span class="group-dot" aria-hidden="true"></span>
+            <h3>NETRIBE GROUP</h3>
+            <span class="group-rule" aria-hidden="true"></span>
+            <span class="group-count">Settembre–novembre 2026 · 2 esempi</span>
+          </div>
+          <div class="content-grid">
+            <article class="content-card">
+              <div class="content-head">
+                <p class="mine-top">Testo mio</p>
+                <div>
+                  <h4>Annuncio del nuovo sito web</h4>
+                  <p class="content-channel">LinkedIn</p>
+                </div>
+              </div>
+              <button class="img-link" type="button" data-doc="post-netribe-sito" aria-label="Ingrandisci il post LinkedIn Netribe sul nuovo sito web">
+                <img src="assets/contenuto-netribe-linkedin-sito.jpg" alt="Post LinkedIn di NETRIBE GROUP che annuncia il nuovo sito web e la nuova identità visiva Together. Built to Scale." width="612" height="1139" loading="lazy" />
+              </button>
+              <div class="content-body">
+                <p>Il post con cui ho raccontato su LinkedIn il lancio del nuovo sito, proprio mentre il Gruppo presentava anche la sua nuova identità visiva, “Together. Built to Scale.”</p>
+                <p class="zoom-hint"><span aria-hidden="true">⤢</span> Tocca l'immagine per ingrandirla</p>
+              </div>
+            </article>
+            <article class="content-card">
+              <div class="content-head">
+                <p class="mine-top">Testo e grafica miei</p>
+                <div>
+                  <h4>Fiera di settore, nuova identità</h4>
+                  <p class="content-channel">Microsoft Teams</p>
+                </div>
+              </div>
+              <button class="img-link" type="button" data-doc="post-netribe-ecomondo" aria-label="Ingrandisci il post Netribe su Microsoft Teams per la fiera Ecomondo">
+                <img src="assets/contenuto-netribe-teams-ecomondo.jpg" alt="Post interno NETRIBE GROUP su Microsoft Teams, Viva Engage: Cosa vedremo a Ecomondo, con grafica dedicata" width="1113" height="1128" loading="lazy" />
+              </button>
+              <div class="content-body">
+                <p>Un post interno su Microsoft Teams in vista di Ecomondo: uno dei primi contenuti in cui ho utilizzato la nuova identità visiva del Gruppo, dal testo alla grafica.</p>
+                <p class="zoom-hint"><span aria-hidden="true">⤢</span> Tocca l'immagine per ingrandirla</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="content-group content-group--techup">
+          <div class="content-group-head">
+            <span class="group-dot" aria-hidden="true"></span>
+            <h3>TECH-UP ACCELERATOR</h3>
+            <span class="group-rule" aria-hidden="true"></span>
+            <span class="group-count">Dicembre 2024–aprile 2025 · 2 esempi</span>
+          </div>
+          <div class="content-grid">
+            <article class="content-card">
+              <div class="content-head">
+                <p class="mine-top">Testo mio</p>
+                <div>
+                  <h4>Bando per startup cooperative</h4>
+                  <p class="content-channel">LinkedIn</p>
+                </div>
+              </div>
+              <button class="img-link" type="button" data-doc="post-techup-bando" aria-label="Ingrandisci il post Tech-Up sul bando per startup cooperative">
+                <img src="assets/contenuto-techup-bando.jpg" alt="Post LinkedIn di Tech-Up Accelerator su un bando per startup cooperative: requisiti, servizi offerti e opportunità" width="525" height="936" loading="lazy" />
+              </button>
+              <div class="content-body">
+                <p>Un post LinkedIn per far conoscere un bando rivolto alle startup cooperative: chi poteva partecipare, quali servizi erano offerti e perché poteva essere un'occasione da cogliere.</p>
+                <p class="zoom-hint"><span aria-hidden="true">⤢</span> Tocca l'immagine per ingrandirla</p>
+              </div>
+            </article>
+            <article class="content-card">
+              <div class="content-head">
+                <p class="mine-top">Grafica mia</p>
+                <div>
+                  <h4>Report grafico di scouting per startup</h4>
+                  <p class="content-channel">Report di scouting</p>
+                </div>
+              </div>
+              <button class="img-link" type="button" data-doc="report-techup-scouting" aria-label="Sfoglia le due slide del report grafico di scouting Tech-Up">
+                <img src="assets/contenuto-techup-report-scouting.jpg" alt="Slide del report di scouting Tech-Up con la sintesi visiva dei risultati su una startup: anagrafica, metriche chiave, fattori critici di successo e di insuccesso" width="849" height="1200" loading="lazy" />
+              </button>
+              <div class="content-body">
+                <p>Due slide del report con cui venivano presentate le startup analizzate: la struttura dell'analisi e la sintesi visiva dei risultati, tra punti di forza e criticità.</p>
+                <p class="zoom-hint"><span aria-hidden="true">⤢</span> Tocca l'immagine per sfogliare le 2 slide del report</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="percorso" aria-labelledby="percorso-title">
+      <div class="section-head">
+        <span class="kicker">03 · Formazione ed esperienze</span>
+        <h2 id="percorso-title">Cosa ho fatto finora</h2>
+        <p>Dal percorso che sto completando alla laurea, in ordine dalla tappa più recente.</p>
+      </div>
+
+      <div class="path-list">
+        <article class="path-item">
+          <p class="path-when">Marzo 2026 – febbraio 2027<span class="path-type">In corso</span></p>
+          <div class="path-main">
+            <h3>IFTS – Tecnico Data Analyst per il Marketing</h3>
+            <p class="path-place">IFOA</p>
+            <div class="path-story">
+              <p>È il percorso che sto completando e che mi ha permesso di approfondire database, SQL, Business Intelligence, Power BI e Tableau. Il project work su Modena Food Boutique ne è stata un'applicazione pratica, tra analisi di mercato, lavoro sui dati e dashboard.</p>
+            </div>
+            <a class="project-link" href="#progetto-modena-food-boutique">Guarda il project work Modena Food Boutique ↑</a>
+          </div>
+        </article>
+
+        <article class="path-item">
+          <p class="path-when">Settembre – novembre 2026<span class="path-type">Tirocinio</span></p>
+          <div class="path-main">
+            <h3>Content Editor &amp; Data Analyst</h3>
+            <p class="path-place">NETRIBE GROUP</p>
+            <div class="path-story">
+              <p>Durante il tirocinio ho scritto contenuti per LinkedIn e preparato testi e grafiche per la comunicazione interna su Microsoft Teams, in occasione del rebranding del Gruppo. Parallelamente ho seguito l'andamento delle quattro pagine LinkedIn e, per rendere più semplice l'analisi dei dati, ho sviluppato LinkedIn Analytics, una web app per riunire e confrontare le rilevazioni.</p>
+            </div>
+            <a class="project-link" href="#progetto-linkedin-analytics">Guarda il progetto LinkedIn Analytics ↑</a>
+          </div>
+        </article>
+
+        <article class="path-item">
+          <p class="path-when">Dicembre 2024 – aprile 2025<span class="path-type">Tirocinio</span></p>
+          <div class="path-main">
+            <h3>Tirocinio in comunicazione</h3>
+            <p class="path-place">Tech-Up Accelerator</p>
+            <div class="path-story">
+              <p>È stata la mia prima esperienza in ambito comunicazione, durante il percorso universitario. Ho scritto contenuti per LinkedIn, svolto ricerche di mercato e realizzato la parte grafica del report di scouting dedicato alle startup.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="path-item">
+          <p class="path-when">2019 – 2025<span class="path-type">Università</span></p>
+          <div class="path-main">
+            <h3>Laurea triennale in Marketing e Organizzazione d'Impresa (MOI)</h3>
+            <p class="path-place">Università di Modena e Reggio Emilia, Dipartimento di Comunicazione ed Economia</p>
+            <div class="path-story">
+              <p>Al Dipartimento di Comunicazione ed Economia, a Reggio Emilia, ho costruito la base con cui oggi guardo aziende, mercati e comunicazione. È da lì che sono partite le prime esperienze con i contenuti, e poi la domanda che mi ha portato verso i dati: cosa succede dopo la pubblicazione?</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="competenze" aria-labelledby="competenze-title">
+      <div class="section-head">
+        <span class="kicker">04 · Cosa so fare</span>
+        <h2 id="competenze-title">Competenze e ambiti di esperienza</h2>
+        <p>Attività, strumenti e progetti attraverso cui ho sviluppato le mie competenze in marketing, comunicazione e analisi dei dati.</p>
+      </div>
+
+      <div class="skills">
+        <article class="skill-area">
+          <h3>Comunicazione e contenuti</h3>
+          <p class="area-intro">Esperienze nei tirocini Tech-Up Accelerator e NETRIBE GROUP, con attività di produzione di contenuti digitali e materiali di comunicazione per canali esterni e interni.</p>
+          <ul class="skill-list">
+            <li>
+              <span class="skill-tag">Attività pratica · Tirocini</span>
+              <p class="what">Contenuti per LinkedIn</p>
+              <p class="where">Redazione di post per la comunicazione di Tech-Up Accelerator e NETRIBE GROUP, anche in occasione del progetto di rebranding aziendale.</p>
+            </li>
+            <li>
+              <span class="skill-tag">Attività pratica · Tirocinio</span>
+              <p class="what">Comunicazione interna</p>
+              <p class="where">Ideazione e realizzazione di testi e grafiche per i contenuti interni di NETRIBE GROUP pubblicati su Microsoft Teams.</p>
+            </li>
+            <li class="skill-item--secondary">
+              <p class="what">Materiali grafici</p>
+              <p class="where">Realizzazione di grafiche per le attività di Tech-Up Accelerator, tra cui il report di scouting.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="skill-area">
+          <h3>Analisi dei dati e strumenti</h3>
+          <p class="area-intro">Competenze sviluppate attraverso il tirocinio in NETRIBE e il percorso IFTS, con applicazioni pratiche in progetti aziendali e formativi.</p>
+          <ul class="skill-list">
+            <li class="skill-item--featured">
+              <span class="skill-tag">Progetto in azienda</span>
+              <p class="what">Python, Streamlit, Pandas e Plotly</p>
+              <p class="where">Utilizzati per sviluppare autonomamente una web app dedicata all'analisi dei dati LinkedIn, con dashboard e confronti tra periodi e contenuti. Ho utilizzato strumenti AI come supporto ad alcune attività di sviluppo, grafica ed elaborazione.</p>
+              <a class="demo-link" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener">▶ Guarda la demo ↗</a>
+            </li>
+            <li>
+              <span class="skill-tag skill-tag--project">Project work di gruppo</span>
+              <p class="what">Power BI</p>
+              <p class="where">Utilizzato nel project work Modena Food Boutique per realizzare, insieme al gruppo, dashboard sui principali indicatori commerciali e di acquisizione.</p>
+            </li>
+            <li>
+              <span class="skill-tag skill-tag--project">IFTS · Lavoro di gruppo</span>
+              <p class="what">SQL e MySQL</p>
+              <p class="where">Approfonditi nel percorso IFTS e applicati nel lavoro di gruppo per progettare un database relazionale e interrogare i dati.</p>
+            </li>
+            <li>
+              <span class="skill-tag skill-tag--learning">In apprendimento</span>
+              <p class="what">Tableau</p>
+              <p class="where">In studio nel percorso IFTS, non ancora applicato a un progetto dedicato.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="skill-area">
+          <h3>Marketing e ricerca</h3>
+          <p class="area-intro">Attività di analisi e pianificazione sviluppate durante l'università, i tirocini e il project work formativo.</p>
+          <ul class="skill-list">
+            <li>
+              <span class="skill-tag skill-tag--project">Project work formativo</span>
+              <p class="what">Analisi di mercato e dei concorrenti</p>
+              <p class="where">Analisi PEST e SWOT e studio del contesto competitivo per il project work Modena Food Boutique.</p>
+            </li>
+            <li>
+              <span class="skill-tag skill-tag--project">Project work formativo</span>
+              <p class="what">Buyer persona e Customer Journey</p>
+              <p class="where">Definizione dei profili di riferimento e del percorso del cliente, con particolare attenzione al target 18–30 anni.</p>
+            </li>
+            <li>
+              <span class="skill-tag">Attività pratica · Tirocinio</span>
+              <p class="what">Ricerche di mercato</p>
+              <p class="where">Raccolta e analisi di informazioni sul mercato e sui concorrenti durante il tirocinio presso Tech-Up Accelerator.</p>
+            </li>
+          </ul>
+          <p class="skill-note">Modena Food Boutique è un project work formativo realizzato in gruppo, non un incarico commissionato dall'azienda.</p>
+        </article>
+      </div>
+
+      <p class="skill-tools"><strong>Altri strumenti che uso:</strong> Canva · CapCut · Microsoft Office</p>
+
+      <div class="languages">
+        <h3>Lingue</h3>
+        <ul>
+          <li><strong>Italiano:</strong> madrelingua</li>
+          <li><strong>Inglese:</strong> A2–B1, buona comprensione</li>
+          <li><strong>Tedesco:</strong> A1</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing" id="contatti" aria-labelledby="contatti-title">
+      <h2 id="contatti-title">Parliamone</h2>
+      <p>Cerco un ruolo junior o uno stage in Content Creation, Digital Marketing e Data Analysis, a Reggio Emilia e provincia o con trasferimento. Se il mio profilo è in linea con quello che cercate, scrivetemi.</p>
+      <p><a class="contact-mail" href="mailto:vuozzo.alessandrolav@gmail.com">vuozzo.alessandrolav@gmail.com</a></p>
+      <div class="hero-links">
+        <a href="mailto:vuozzo.alessandrolav@gmail.com">Scrivimi un'email</a>
+        <a href="https://www.linkedin.com/in/alessandro-vuozzo988" target="_blank" rel="noopener">Contattami su LinkedIn ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span><strong>Alessandro Vuozzo</strong> · Reggio Emilia</span>
+      <span>Content Creation · Digital Marketing · Data Analysis</span>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb-head">
+      <p class="lb-title" id="lb-title"></p>
+      <span class="lb-count" id="lb-count" aria-live="polite"></span>
+      <button class="lb-btn" type="button" id="lb-zoom">Zoom</button>
+      <button class="lb-btn" type="button" id="lb-close" aria-label="Chiudi la galleria">Chiudi ✕</button>
+    </div>
+    <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" /></div>
+    <div class="lb-nav">
+      <button class="lb-btn" type="button" id="lb-prev" aria-label="Pagina precedente">← Precedente</button>
+      <button class="lb-btn" type="button" id="lb-next" aria-label="Pagina successiva">Successiva →</button>
+    </div>
+    <div class="lb-thumbs" id="lb-thumbs" aria-label="Tutte le pagine"></div>
+  </div>
+<script>
+  (function () {
+    var DOCS = {
+      'poc': { title: 'LinkedIn Analytics · Proof of Concept', prefix: 'assets/pages/poc-', count: 14 },
+      'tour': { title: 'LinkedIn Analytics · Tour della demo', files: ['assets/pages/tour-1.jpg','assets/pages/tour-2.jpg','assets/pages/tour-3.jpg','assets/pages/tour-4.jpg','assets/pages/tour-5.jpg','assets/pages/tour-6.jpg','assets/pages/tour-7.jpg','assets/pages/tour-8.jpg'] },
+      'modena-pres': { title: 'Modena Food Boutique · Presentazione', prefix: 'assets/pages/modena-pres-', count: 22 },
+      'modena-rel': { title: 'Modena Food Boutique · Relazione', prefix: 'assets/pages/modena-rel-', count: 13 },
+      'post-techup-bando': { title: 'Tech-Up Accelerator · Bando per startup cooperative', files: ['assets/contenuto-techup-bando.jpg'] },
+      'report-techup-scouting': { title: 'Tech-Up Accelerator · Report grafico di scouting', files: ['assets/contenuto-techup-report-scouting.jpg', 'assets/contenuto-techup-report-struttura.jpg'] },
+      'post-netribe-sito': { title: 'NETRIBE GROUP · Annuncio del nuovo sito web', files: ['assets/contenuto-netribe-linkedin-sito.jpg'] },
+      'post-netribe-ecomondo': { title: 'NETRIBE GROUP · Cosa vedremo a Ecomondo', files: ['assets/contenuto-netribe-teams-ecomondo.jpg'] }
+    };
+    var lb = document.getElementById('lightbox'), img = document.getElementById('lb-img'),
+        title = document.getElementById('lb-title'), count = document.getElementById('lb-count'),
+        stage = document.getElementById('lb-stage'), thumbs = document.getElementById('lb-thumbs'),
+        prev = document.getElementById('lb-prev'), next = document.getElementById('lb-next'),
+        closeBtn = document.getElementById('lb-close'), zoomBtn = document.getElementById('lb-zoom');
+    var doc = null, page = 1, lastFocus = null;
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function src(n){ return doc.files ? doc.files[n - 1] : doc.prefix + pad(n) + '.jpg'; }
+    function show(n) {
+      page = Math.max(1, Math.min(doc.count, n));
+      img.src = src(page);
+      img.alt = doc.title + ', pagina ' + page + ' di ' + doc.count;
+      count.textContent = 'Pagina ' + page + ' di ' + doc.count;
+      prev.disabled = page === 1; next.disabled = page === doc.count;
+      stage.classList.remove('zoomed'); stage.scrollTop = 0; stage.scrollLeft = 0;
+      var kids = thumbs.children;
+      for (var i = 0; i < kids.length; i++) kids[i].setAttribute('aria-current', i === page - 1 ? 'true' : 'false');
+      if (kids[page - 1]) kids[page - 1].scrollIntoView({ block: 'nearest', inline: 'center' });
+      [page - 1, page + 1].forEach(function (k) { if (k >= 1 && k <= doc.count) { var pre = new Image(); pre.src = src(k); } });
+    }
+    function open(key, trigger) {
+      doc = DOCS[key]; if (!doc) return;
+      if (doc.files) doc.count = doc.files.length;
+      lastFocus = trigger || null;
+      title.textContent = doc.title;
+      thumbs.innerHTML = '';
+      for (var i = 1; i <= doc.count; i++) {
+        (function (n) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'lb-thumb';
+          b.setAttribute('aria-label', 'Vai alla pagina ' + n + ' di ' + doc.count);
+          var t = document.createElement('img');
+          t.src = src(n); t.alt = ''; t.loading = 'lazy';
+          var s = document.createElement('span'); s.textContent = n;
+          b.appendChild(t); b.appendChild(s);
+          b.addEventListener('click', function () { show(n); });
+          thumbs.appendChild(b);
+        })(i);
+      }
+      thumbs.style.display = doc.count > 1 ? '' : 'none';
+      document.querySelector('.lb-nav').style.display = doc.count > 1 ? '' : 'none';
+      count.style.display = doc.count > 1 ? '' : 'none';
+      lb.hidden = false; lb.classList.add('open');
+      document.body.classList.add('lb-lock');
+      show(1); closeBtn.focus();
+    }
+    function close() {
+      lb.classList.remove('open'); lb.hidden = true;
+      document.body.classList.remove('lb-lock');
+      if (lastFocus) lastFocus.focus();
+    }
+    document.querySelectorAll('[data-doc]').forEach(function (el) {
+      el.addEventListener('click', function () { open(el.getAttribute('data-doc'), el); });
+    });
+    closeBtn.addEventListener('click', close);
+    prev.addEventListener('click', function () { show(page - 1); });
+    next.addEventListener('click', function () { show(page + 1); });
+    function toggleZoom(){ stage.classList.toggle('zoomed'); }
+    zoomBtn.addEventListener('click', toggleZoom);
+    img.addEventListener('click', toggleZoom);
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(page + 1);
+      else if (e.key === 'ArrowLeft') show(page - 1);
+    });
+    var touchX = null;
+    stage.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (touchX === null || stage.classList.contains('zoomed')) return;
+      var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if (dx < -55) show(page + 1); else if (dx > 55) show(page - 1);
+    }, { passive: true });
+
+    // Evidenzia nel menu la sezione visibile
+    var links = document.querySelectorAll('.nav-links a');
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && byId[entry.target.id]) {
+            links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+            byId[entry.target.id].classList.add('active');
+            byId[entry.target.id].setAttribute('aria-current', 'true');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      ['progetti', 'contenuti', 'percorso', 'competenze', 'contatti'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
