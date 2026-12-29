@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="referrer" content="no-referrer" />
-<meta name="description" content="Alessandro Vuozzo, laureato in Marketing e Organizzazione d'Impresa. Due tirocini in marketing e comunicazione e un percorso IFTS in Data Analysis per il Marketing in corso. Cerco opportunità junior in Content Creation, Digital Marketing e Data Analysis a Reggio Emilia e provincia, con disponibilità a trasferirmi." />
+<meta name="description" content="Alessandro Vuozzo, laureato in Marketing e Organizzazione d'Impresa (L18 - Economia e Gestione Aziendale). Due tirocini in marketing e comunicazione e un percorso IFTS in Data Analysis per il Marketing in corso. Cerco opportunità junior in Content Creation, Digital Marketing e Data Analysis a Reggio Emilia e provincia, con disponibilità a trasferirmi." />
 <link rel="icon" href="data:," />
 <title>Alessandro Vuozzo · Content Creation, Digital Marketing e Data Analysis</title>
 <style>
@@ -92,6 +92,7 @@
   @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:46px}}
   .hero h1{font-size:clamp(3rem,7.5vw,5.6rem);font-weight:800}
   .hero h1 em{font-weight:650;color:var(--coral);white-space:nowrap}
+  .hero-tagline{margin-top:24px;max-width:34rem;font-family:var(--serif);font-style:italic;font-weight:650;font-size:clamp(1.28rem,2.6vw,1.55rem);line-height:1.4;color:var(--ink)}
   .hero-copy{margin-top:26px;max-width:42rem;font-size:clamp(1.06rem,2vw,1.22rem);line-height:1.68;color:var(--muted)}
   .hero-copy + .hero-copy{margin-top:16px}
   .hero-copy strong{color:var(--ink)}
@@ -122,7 +123,7 @@
   .profile-areas strong{display:block;line-height:1.35}
   .profile-areas span{color:var(--muted);font-size:.94rem;line-height:1.5}
   .profile-availability{
-    margin-top:14px;display:grid;gap:8px;font-size:.97rem;
+    margin-top:14px;display:grid;gap:10px;font-size:.97rem;line-height:1.55;
   }
   .profile-availability p{color:var(--muted)}
   .profile-availability strong{color:var(--ink)}
@@ -154,7 +155,7 @@
   .project-card--featured{border-color:rgba(255,138,112,.55)}
   .pc-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#101c33;cursor:pointer;font:inherit;text-align:left;text-decoration:none}
   .pc-cover img{width:100%;height:100%;object-fit:cover;display:block}
-  .pc-cover .stamp{position:absolute;left:14px;top:14px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .pc-stamp-row{display:flex;padding:14px 16px 12px}
   .pc-cover-label{
     position:absolute;left:14px;bottom:14px;background:rgba(16,22,30,.88);color:#fff;
     font-size:.86rem;font-weight:800;padding:8px 14px;border-radius:999px;max-width:calc(100% - 28px);
@@ -331,46 +332,92 @@
     .path-when .path-type{margin:0 0 0 10px;vertical-align:2px}
   }
 
-  /* Competenze: tre colonne compatte, una prova per riga */
+  /* Certificazioni: piccola sottosezione in Formazione */
+  .certifications{margin-top:38px}
+  .certifications h3{font-size:clamp(1.55rem,3vw,2rem)}
+  .certifications-intro{margin-top:8px;color:var(--muted);max-width:44rem}
+  .cert-list{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  @media (max-width:760px){.cert-list{grid-template-columns:1fr}}
+  .cert-list li{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+  .cert-list strong{display:block;font-family:var(--serif);font-size:1.28rem;line-height:1.2}
+  .cert-list .cert-meta{margin-top:6px;font-weight:800;color:var(--teal);font-size:.94rem}
+  .cert-list p{margin-top:9px;color:var(--muted);font-size:.98rem;line-height:1.55}
+
+  /* Competenze: tre pannelli compatti, una prova breve per riga */
   #competenze{padding-top:56px;padding-bottom:56px}
-  #competenze .section-head{margin-bottom:30px}
+  #competenze .section-head{margin-bottom:28px}
   #competenze .section-head h2{font-size:clamp(2.3rem,5vw,3.4rem)}
   #competenze .section-head p{margin-top:10px}
-  .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4vw,44px);align-items:start}
-  .skill-area{border-top:3px solid var(--coral);padding-top:18px;min-width:0}
-  .skill-area--data{border-top-color:var(--teal)}
-  .skill-area--marketing{border-top-color:var(--mustard)}
-  .skill-area h3{font-size:1.65rem;line-height:1.12;display:flex;align-items:baseline;gap:12px}
-  .skill-area h3 .area-num{font-style:italic;font-weight:650;font-size:1.05rem;color:var(--coral);flex:none}
+  .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+  .skill-area{
+    position:relative;overflow:hidden;min-width:0;
+    background:var(--paper);border:1px solid var(--line);border-radius:24px;
+    padding:24px 22px 10px;
+  }
+  .skill-area::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--coral)}
+  .skill-area--data::before{background:var(--teal)}
+  .skill-area--marketing::before{background:var(--mustard)}
+  .skill-area h3{font-size:1.58rem;line-height:1.12;display:flex;align-items:baseline;gap:11px}
+  .skill-area h3 .area-num{font-style:italic;font-weight:650;font-size:1rem;color:var(--coral);flex:none}
   .skill-area--data h3 .area-num{color:var(--teal)}
   .skill-area--marketing h3 .area-num{color:var(--mustard)}
-  .skill-list{margin:8px 0 0;padding:0;list-style:none}
-  .skill-list li{padding:15px 0;border-bottom:1px dashed var(--line)}
-  .skill-list li:last-child{border-bottom:0;padding-bottom:2px}
-  .skill-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .skill-list .what{font-weight:800;line-height:1.35;font-size:1rem}
-  .skill-list .where{margin-top:4px;color:var(--muted);font-size:.95rem;line-height:1.52}
-  .skill-list .where a{color:var(--coral);font-weight:800;text-underline-offset:3px;white-space:nowrap}
-  .skill-top--stack{flex-direction:column;gap:7px}
-  .skill-top--stack .skill-tags{justify-content:flex-start}
-  .skill-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;flex:none;padding-top:1px}
+  .area-sub{margin-top:7px;color:var(--muted);font-size:.93rem;line-height:1.5;min-height:2.8em}
+  .skill-list{margin:12px 0 0;padding:0;list-style:none}
+  .skill-list li{padding:15px 0 14px;border-top:1px dashed var(--line)}
+  .skill-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .skill-list .what{font-weight:800;line-height:1.32;font-size:.99rem;min-width:0;flex:1 1 auto;padding-top:1px}
+  /* Badge: gerarchia unica in tutte le colonne, altezza stabile e allineamento in alto a destra */
   .skill-tag{
-    display:inline-block;padding:2px 9px;border-radius:999px;white-space:nowrap;
-    font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1.55;
-    background:var(--soft-teal);color:var(--teal);
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    min-height:24px;margin-top:0;padding:3px 9px;border:1px solid rgba(188,199,209,.38);border-radius:999px;white-space:nowrap;
+    font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1.2;
+    background:rgba(241,244,247,.07);color:#dbe4ec;
   }
-  .skill-tag--project{background:#3d321b;color:var(--mustard)}
-  .skill-tag--learning{background:transparent;border:1.5px dashed var(--coral);color:var(--coral);padding:1px 8px}
+  .skill-tag--project{background:transparent;border-color:rgba(239,189,85,.7);color:var(--mustard)}
+  .skill-tag--learning,.skill-tag--tool{background:transparent;border-color:var(--line);color:var(--muted);opacity:.8}
+  .skill-list .where{margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.52}
+  .skill-link{margin-top:8px}
+  .skill-link a{
+    display:inline-flex;align-items:center;gap:5px;min-height:32px;
+    color:var(--coral);font-weight:800;font-size:.92rem;text-underline-offset:3px;white-space:nowrap;
+  }
+  .skill-tech{
+    margin-top:14px;font-size:.82rem;font-weight:600;letter-spacing:0;
+    text-transform:none;line-height:1.5;color:var(--muted);
+  }
+  .skill-link + .skill-tech{margin-top:8px}
+  .skill-learning{
+    padding:13px 0 14px;border-top:1px dashed var(--line);
+    color:var(--muted);font-size:.88rem;line-height:1.5;
+  }
+  .skill-learning strong{color:#dbe4ec;font-weight:650}
   .skill-foot{
-    margin-top:34px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    display:flex;flex-wrap:wrap;gap:8px 44px;color:var(--muted);font-weight:650;font-size:.98rem;line-height:1.55;
+    margin-top:20px;background:var(--paper-2);border:1px solid var(--line);border-radius:18px;
+    padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 44px;
+    color:var(--muted);font-weight:650;font-size:.97rem;line-height:1.55;
   }
   .skill-foot strong{color:var(--ink)}
   @media (max-width:900px){
-    .skills{grid-template-columns:minmax(0,1fr);gap:34px}
-    .skill-list li{padding:13px 0}
+    .skills{grid-template-columns:minmax(0,1fr);gap:18px}
+    .area-sub{min-height:0}
   }
   @media (max-width:760px){#competenze{padding-top:44px;padding-bottom:44px}}
+  @media (max-width:400px){
+    .skill-top{gap:10px}
+    .skill-tag{padding-inline:8px;font-size:.63rem}
+  }
+
+  /* Micro-coerenza: hover card cliccabili e affordance dei link */
+  .project-card,.content-card{transition:border-color .15s ease,box-shadow .15s ease}
+  .project-card:hover,.content-card:hover{border-color:#46586c;box-shadow:0 20px 50px rgba(0,0,0,.38)}
+  .pc-cover img{transition:transform .2s ease}
+  .pc-cover:hover img{transform:scale(1.015)}
+  .pc-cover:hover .pc-cover-label{background:var(--coral-deep)}
+  .hero-links a:hover,.pc-actions a:hover,.pc-actions button:hover{border-color:var(--coral)}
+  .hero-links a:first-child:hover,.pc-actions .primary:hover{background:#d94f33;border-color:#d94f33}
+  .path-main .project-link,.skill-link a,.closing .contact-mail{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+  .path-main .project-link:hover,.skill-link a:hover,.closing .contact-mail:hover{color:var(--coral);text-decoration-thickness:2.5px}
+  .skill-tech{color:#c7d2dd}
 
   /* Contatti e chiusura */
   .closing{
@@ -436,8 +483,9 @@
     <header class="hero" id="inizio">
       <div>
         <h1>Ciao, sono<br /><em>Alessandro.</em></h1>
-        <p class="hero-copy">Il filo che unisce le mie esperienze è semplice: mi piace creare contenuti e poi guardare i numeri per capire come sono andati.</p>
-        <p class="hero-copy">Sono laureato in <strong>Marketing e Organizzazione d'Impresa</strong>, ho fatto due tirocini in marketing e comunicazione, a Tech-Up Accelerator e a NETRIBE GROUP, e sto completando un percorso IFTS in Data Analysis per il Marketing.</p>
+        <p class="hero-tagline">Creo contenuti e poi guardo i numeri per capire come sono andati.</p>
+        <p class="hero-copy">Nel mio percorso ho avuto modo di sperimentare diversi aspetti del marketing: dalla creazione di contenuti alla ricerca di mercato, fino all'analisi dei dati. Esperienze che mi hanno permesso di conoscere meglio il settore e di sviluppare competenze in ambiti diversi, che oggi cerco di mettere in relazione.</p>
+        <p class="hero-copy">Ho una laurea in <strong>Marketing e Organizzazione d'Impresa (L18 - Economia e Gestione Aziendale)</strong>, ho svolto due tirocini in marketing e comunicazione, presso Tech-Up Accelerator e NETRIBE GROUP, e sto completando un percorso IFTS in Data Analysis per il Marketing.</p>
         <div class="hero-links">
           <a href="#progetti">Guarda i progetti ↓</a>
         </div>
@@ -445,7 +493,8 @@
       <aside class="profile-panel" aria-label="Cosa cerco e le mie aree">
         <h2>Cosa cerco</h2>
         <div class="profile-availability">
-          <p><strong>Ruolo:</strong> stage o ruolo junior in marketing, contenuti e dati.</p>
+          <p><strong>Profilo:</strong> Junior Marketing &amp; Digital Communication, con competenze di Data Analysis.</p>
+          <p><strong>Ruolo:</strong> stage o ruolo junior in marketing, comunicazione digitale, creazione di contenuti e analisi dei dati.</p>
           <p><strong>Zona:</strong> Reggio Emilia e provincia, disponibile a trasferirmi.</p>
         </div>
         <ul class="profile-areas">
@@ -459,7 +508,7 @@
           </li>
           <li>
             <span class="num" aria-hidden="true">03</span>
-            <div><strong>Data Analysis</strong><span>Confronti tra contenuti e periodi, dashboard e lettura dei KPI.</span></div>
+            <div><strong>Data Analysis</strong><span>Confronti tra contenuti e periodi, dashboard e lettura dei KPI, competenze che sto approfondendo con l'IFTS.</span></div>
           </li>
         </ul>
         <div class="hero-links profile-links">
@@ -478,9 +527,9 @@
 
       <div class="projects">
         <article class="project-card project-card--featured" id="progetto-linkedin-analytics">
+          <div class="pc-stamp-row"><span class="stamp coral">In azienda</span></div>
           <a class="pc-cover" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer" aria-label="Guarda su YouTube il video demo di LinkedIn Analytics">
             <img src="assets/video-linkedin-analytics.jpg" alt="Copertina del video demo di LinkedIn Analytics: follower, pubblico e post in una sola web app" width="1280" height="720" />
-            <span class="stamp coral">In azienda</span>
             <span class="pc-cover-label">▶ Video demo su YouTube ↗</span>
           </a>
           <div class="pc-body">
@@ -489,18 +538,23 @@
 
             <div class="pc-block">
               <h4>Il problema</h4>
-              <p>Quattro pagine LinkedIn da seguire durante il rebranding, con i dati esportati separatamente per pagina e periodo: ogni confronto richiedeva di scaricare, unire e allineare i file a mano.</p>
+              <p>Quattro pagine LinkedIn da seguire durante il rebranding, con i dati esportati separatamente per pagina e periodo: a ogni rilevazione, confronti da ricostruire a mano tra file diversi.</p>
+            </div>
+
+            <div class="pc-block">
+              <h4>La soluzione</h4>
+              <p>Una web app locale che importa i file esportati da LinkedIn, archivia le rilevazioni e riunisce pagine, periodi e post in grafici e dashboard, in sei sezioni.</p>
             </div>
 
             <div class="pc-block pc-mine">
-              <h4>Il mio contributo</h4>
-              <p>Ho progettato una web app locale che riunisce rilevazioni, pagine e post in sei sezioni. Ho deciso io quali dati analizzare, come analizzarli e quali grafici mostrare e come; di Python conosco le basi, quindi per il codice, front-end e back-end, e per l'elaborazione dei dati mi sono fatto aiutare dall'AI.</p>
+              <h4>Cosa permette di fare</h4>
+              <p>Vedere cosa funziona meglio e cosa meno senza rifare i confronti a mano. Mie le scelte su quali dati analizzare, come confrontarli e quali grafici mostrare; di Python conosco le basi, quindi l'AI mi ha aiutato con il codice.</p>
             </div>
 
             <ul class="key-data" aria-label="Numeri chiave di LinkedIn Analytics">
               <li><strong>4</strong><span>pagine LinkedIn seguite</span></li>
               <li><strong>2</strong><span>rilevazioni confrontate</span></li>
-              <li><strong>~10</strong><span>post analizzati</span></li>
+              <li><strong>10</strong><span>post analizzati</span></li>
             </ul>
 
             <p class="pc-insight"><strong>Cosa emergeva:</strong> i post con testo e carosello rendevano meglio di quelli con testo e video o di solo testo.</p>
@@ -514,17 +568,17 @@
             <details class="pc-details">
               <summary>Dettagli, gallerie e nota privacy</summary>
               <div class="pc-details-body">
-                <p class="demo-note">Nota sulla privacy: i dati mostrati nel video e nei documenti sono simulati e le aziende sono fittizie. La web app è identica a quella originale.</p>
+                <p class="demo-note">Nota sulla privacy: i dati mostrati nel video e nei documenti sono simulati, non rappresentano dati aziendali reali e le aziende sono fittizie. La web app è identica a quella originale.</p>
                 <div class="pfr">
                   <div>
                     <h4>Perché serviva</h4>
-                    <p>Durante il tirocinio in NETRIBE GROUP, mentre il Gruppo rinnovava la propria identità visiva, seguivo l'andamento delle sue quattro pagine LinkedIn. L'analisi si è concentrata sulla pagina principale, quella con il pubblico più ampio e la pubblicazione più regolare; le altre tre pubblicavano meno spesso.</p>
-                    <p>LinkedIn esporta i dati separatamente, per pagina e per periodo. A ogni rilevazione avrei dovuto scaricare i file, leggerli, unirli e scorrere tra pagine diverse: un lavoro lento, e difficile da ripetere allo stesso modo la volta dopo.</p>
+                    <p>Durante il tirocinio in NETRIBE GROUP, mentre il Gruppo rinnovava la propria identità visiva, seguivo l'andamento dei follower delle sue quattro pagine LinkedIn. L'analisi si è concentrata sulla pagina principale, quella con il pubblico più ampio e la pubblicazione più regolare; le altre tre pubblicavano meno spesso.</p>
+                    <p>LinkedIn esporta i dati separatamente, per pagina e per periodo. A ogni rilevazione avrei dovuto scaricare i file, leggerli, unirli e scorrere tra pagine diverse per confrontare i follower nel tempo: un lavoro lento, e difficile da ripetere allo stesso modo la volta dopo.</p>
                   </div>
                   <div>
                     <h4>Cosa ho fatto</h4>
                     <div class="mine-box">
-                      <p>Ho progettato una web app locale in Python, con le librerie Streamlit, Pandas e Plotly, che riunisce le rilevazioni in un unico posto. Di Python conosco le basi e non programmo in autonomia: l'AI mi ha aiutato nello sviluppo del codice, front-end e back-end, e nell'elaborazione dei dati e dei grafici, senza doverli creare a mano. Le decisioni sono state mie: quali dati analizzare, come analizzarli, quali grafici mostrare e come presentarli.</p>
+                      <p>Ho progettato una web app locale in Python (librerie Pandas e Plotly, framework Streamlit) che importa i file esportati da LinkedIn, archivia le rilevazioni e le riunisce in un unico posto, con confronti tra periodi, grafici e dashboard per leggerli. Di Python conosco le basi e non programmo in autonomia: l'AI mi ha aiutato con il codice, front-end e back-end, e con l'elaborazione dei dati e dei grafici. Le decisioni sono state mie: quali dati analizzare, come analizzarli, quali grafici mostrare e come presentarli.</p>
                     </div>
                     <div class="app-sections">
                       <p class="label">Le sei sezioni dell'app:</p>
@@ -536,8 +590,8 @@
                   </div>
                   <div>
                     <h4>Come è andata</h4>
-                    <p>Ho fatto due rilevazioni. Per la seconda, una volta verificato che l'app funzionasse e che i dati si leggessero senza errori, mi è bastato scaricare i nuovi file da LinkedIn, metterli nella cartella dell'app e aggiornare la pagina del browser: i confronti erano già pronti, senza riaprire e allineare a mano ogni file.</p>
-                    <p>Su circa dieci post ho potuto vedere like, commenti, impression, CTR e CPC, confrontando ciascun post con la media e la mediana degli altri. Da quel confronto emergeva una cosa chiara: i post con testo e carosello rendevano meglio di quelli con testo e video o di solo testo.</p>
+                    <p>Ho fatto due rilevazioni. Per la seconda, una volta verificato che l'app funzionasse e che i dati si leggessero senza errori, mi è bastato scaricare i nuovi file da LinkedIn, metterli nella cartella dell'app e aggiornare la pagina del browser: i confronti erano già pronti, senza dover ricostruire manualmente i confronti tra file e periodi a ogni rilevazione.</p>
+                    <p>Su dieci post ho potuto vedere like, commenti, impression, CTR e CPC, confrontando ciascun post con la media e la mediana degli altri. Da quel confronto emergeva una cosa chiara: i post con testo e carosello rendevano meglio di quelli con testo e video o di solo testo.</p>
                     <p>L'ho presentata l'ultimo giorno di tirocinio, quindi non ho potuto seguire come sarebbe stata usata dopo. Resta uno strumento pensato per essere aggiornato a ogni nuova rilevazione, con una cadenza regolare, confrontando pagine e periodi senza ricominciare da capo.</p>
                   </div>
                 </div>
@@ -562,9 +616,9 @@
         </article>
 
         <article class="project-card project-card--modena" id="progetto-modena-food-boutique">
+          <div class="pc-stamp-row"><span class="stamp mustard">Project work di gruppo</span></div>
           <button class="pc-cover" type="button" data-doc="modena-pres" aria-label="Sfoglia le 22 pagine della presentazione del project work Modena Food Boutique">
             <img src="assets/preview-modena-cover.jpg" alt="Copertina della presentazione Modena Food Boutique: Eccellenze Emiliane, a casa tua, con il Duomo di Modena e prodotti tipici" width="1280" height="720" loading="lazy" />
-            <span class="stamp mustard">Project work di gruppo</span>
             <span class="pc-cover-label">Presentazione · sfoglia le 22 pagine</span>
           </button>
           <div class="pc-body">
@@ -578,7 +632,7 @@
 
             <div class="pc-block pc-mine">
               <h4>Il mio contributo</h4>
-              <p>La parte di marketing è stata la mia: studio dei concorrenti, analisi PEST e SWOT, buyer persona e Customer Journey, più il contributo alle proposte di comunicazione.</p>
+              <p>Il processo: prima analisi di mercato e concorrenti, PEST e SWOT, buyer persona e Customer Journey, la parte che ho curato io; poi, con il gruppo, database MySQL e dashboard Power BI per leggere vendite, newsletter e campagne su dati simulati.</p>
             </div>
 
             <ul class="key-data" aria-label="Numeri chiave di Modena Food Boutique">
@@ -587,7 +641,7 @@
               <li><strong>35</strong><span>pagine tra presentazione e relazione</span></li>
             </ul>
 
-            <p class="pc-insight"><strong>Indicazione finale:</strong> ai più giovani la qualità da sola non basta, i prodotti devono essere facili da capire e ordinare.</p>
+            <p class="pc-insight"><strong>Indicazioni emerse dall'analisi:</strong> ai più giovani la qualità da sola non basta, i prodotti devono essere facili da capire e ordinare.</p>
 
             <div class="pc-actions">
               <button class="primary" type="button" data-doc="modena-pres">Sfoglia la presentazione <small>22 pagine</small></button>
@@ -609,7 +663,7 @@
                     <div class="mine-box">
                       <p>Il mio contributo diretto ha riguardato la parte di marketing:</p>
                       <ul>
-                        <li>studio dei concorrenti e del contesto, con analisi PEST e SWOT;</li>
+                        <li>analisi del mercato, dei concorrenti e del contesto, con analisi PEST e SWOT;</li>
                         <li>definizione della buyer persona;</li>
                         <li>costruzione del Customer Journey del giovane cliente;</li>
                         <li>contributo alle proposte di marketing e comunicazione.</li>
@@ -618,12 +672,12 @@
                   </div>
                   <div>
                     <h4>Il lavoro con il gruppo</h4>
-                    <p>Insieme al gruppo abbiamo costruito un database MySQL su vendite e clienti e tre dashboard Power BI, su dati simulati: l'andamento delle quantità vendute nel tempo, l'andamento degli iscritti alla newsletter nel tempo e i KPI delle campagne, con fatturato, sessioni per campagna e tasso di conversione.</p>
+                    <p>Insieme al gruppo abbiamo progettato un database MySQL su vendite e clienti e realizzato tre dashboard Power BI, su dati simulati: l'andamento delle quantità vendute nel tempo, l'andamento degli iscritti alla newsletter nel tempo e i KPI delle campagne, con fatturato, sessioni per campagna e tasso di conversione.</p>
                     <p>Le dashboard servivano a esercitare il metodo: scegliere gli indicatori, leggerli e collegarli alle proposte di marketing. Non raccontano risultati reali dell'azienda.</p>
                   </div>
                   <div>
-                    <h4>Cosa ne è uscito</h4>
-                    <p>Le indicazioni che abbiamo portato nella presentazione finale:</p>
+                    <h4>Indicazioni emerse dall'analisi</h4>
+                    <p>Le indicazioni emerse dall'analisi, portate nella presentazione finale:</p>
                     <ul>
                       <li>ai 18–30 la qualità da sola non basta: i prodotti devono essere facili da capire e ordinare;</li>
                       <li>la pasta e i pasti in compagnia sono buoni spunti per le campagne;</li>
@@ -657,7 +711,7 @@
       <div class="section-head">
         <span class="kicker">02 · Esempi dai tirocini</span>
         <h2 id="contenuti-title">Contenuti che ho realizzato</h2>
-        <p>Una selezione di contenuti realizzati durante le esperienze in NETRIBE GROUP e Tech-Up Accelerator. A NETRIBE ho realizzato anche le grafiche per alcuni post LinkedIn e per la comunicazione interna, usando Canva e strumenti AI. L'etichetta in testa a ogni scheda indica il mio contributo nel singolo esempio.</p>
+        <p>Questa selezione raccoglie alcuni contenuti realizzati durante le esperienze presso NETRIBE GROUP e Tech-Up Accelerator. In NETRIBE GROUP ho curato anche le grafiche per alcuni post LinkedIn e per la comunicazione interna, utilizzando Canva e strumenti AI. L’etichetta in testa a ogni scheda indica il mio contributo nel singolo esempio.</p>
       </div>
       <div class="content-groups">
         <div class="content-group content-group--netribe">
@@ -670,7 +724,7 @@
           <div class="content-grid">
             <article class="content-card">
               <div class="content-head">
-                <p class="mine-top">Testo mio</p>
+                <p class="mine-top">Testo realizzato da me</p>
                 <div>
                   <h4>Annuncio del nuovo sito web</h4>
                   <p class="content-channel">LinkedIn</p>
@@ -680,23 +734,23 @@
                 <img src="assets/contenuto-netribe-linkedin-sito.jpg" alt="Post LinkedIn di NETRIBE GROUP che annuncia il nuovo sito web e la nuova identità visiva Together. Built to Scale." width="612" height="1139" loading="lazy" />
               </button>
               <div class="content-body">
-                <p>Il post con cui ho raccontato su LinkedIn il lancio del nuovo sito, proprio mentre il Gruppo presentava anche la sua nuova identità visiva, “Together. Built to Scale.”</p>
+                <p>Post LinkedIn per il lancio del nuovo sito, mentre il Gruppo presentava la nuova identità visiva “Together. Built to Scale.”</p>
                 <p class="zoom-hint"><span aria-hidden="true">⤢</span> Tocca l'immagine per ingrandirla</p>
               </div>
             </article>
             <article class="content-card">
               <div class="content-head">
-                <p class="mine-top">Testo e grafica miei</p>
+                <p class="mine-top">Testo e grafica realizzati da me</p>
                 <div>
                   <h4>Fiera di settore, nuova identità</h4>
-                  <p class="content-channel">Microsoft Teams</p>
+                  <p class="content-channel">Viva Engage (accessibile tramite Microsoft Teams)</p>
                 </div>
               </div>
-              <button class="img-link" type="button" data-doc="post-netribe-ecomondo" aria-label="Ingrandisci il post Netribe su Microsoft Teams per la fiera Ecomondo">
-                <img src="assets/contenuto-netribe-teams-ecomondo.jpg" alt="Post interno NETRIBE GROUP su Microsoft Teams, Viva Engage: Cosa vedremo a Ecomondo, con grafica dedicata" width="1113" height="1128" loading="lazy" />
+              <button class="img-link" type="button" data-doc="post-netribe-ecomondo" aria-label="Ingrandisci il post Netribe su Viva Engage, accessibile tramite Microsoft Teams, per la fiera Ecomondo">
+                <img src="assets/contenuto-netribe-teams-ecomondo.jpg" alt="Post interno NETRIBE GROUP su Viva Engage, accessibile tramite Microsoft Teams: Cosa vedremo a Ecomondo, con grafica dedicata" width="1113" height="1128" loading="lazy" />
               </button>
               <div class="content-body">
-                <p>Un post interno su Microsoft Teams in vista di Ecomondo: uno dei primi contenuti in cui ho utilizzato la nuova identità visiva del Gruppo, dal testo alla grafica.</p>
+                <p>Post interno su Viva Engage (accessibile tramite Microsoft Teams) in vista di Ecomondo, tra i primi con la nuova identità visiva del Gruppo.</p>
                 <p class="zoom-hint"><span aria-hidden="true">⤢</span> Tocca l'immagine per ingrandirla</p>
               </div>
             </article>
@@ -712,7 +766,7 @@
           <div class="content-grid">
             <article class="content-card">
               <div class="content-head">
-                <p class="mine-top">Testo mio</p>
+                <p class="mine-top">Testo realizzato da me</p>
                 <div>
                   <h4>Bando per startup cooperative</h4>
                   <p class="content-channel">LinkedIn</p>
@@ -722,23 +776,23 @@
                 <img src="assets/contenuto-techup-bando.jpg" alt="Post LinkedIn di Tech-Up Accelerator su un bando per startup cooperative: requisiti, servizi offerti e opportunità" width="525" height="936" loading="lazy" />
               </button>
               <div class="content-body">
-                <p>Un post LinkedIn per far conoscere un bando rivolto alle startup cooperative: chi poteva partecipare, quali servizi erano offerti e perché poteva essere un'occasione da cogliere.</p>
+                <p>Post LinkedIn su un bando per startup cooperative: chi poteva partecipare, servizi offerti e perché coglierlo.</p>
                 <p class="zoom-hint"><span aria-hidden="true">⤢</span> Tocca l'immagine per ingrandirla</p>
               </div>
             </article>
             <article class="content-card">
               <div class="content-head">
-                <p class="mine-top">Grafica mia</p>
+                <p class="mine-top">Ricerca, grafica e impaginazione mie</p>
                 <div>
-                  <h4>Report grafico di scouting per startup</h4>
+                  <h4>Report di scouting per startup</h4>
                   <p class="content-channel">Report di scouting</p>
                 </div>
               </div>
-              <button class="img-link" type="button" data-doc="report-techup-scouting" aria-label="Sfoglia le due slide del report grafico di scouting Tech-Up">
+              <button class="img-link" type="button" data-doc="report-techup-scouting" aria-label="Sfoglia le due slide del report di scouting Tech-Up">
                 <img src="assets/contenuto-techup-report-scouting.jpg" alt="Slide del report di scouting Tech-Up con la sintesi visiva dei risultati su una startup: anagrafica, metriche chiave, fattori critici di successo e di insuccesso" width="849" height="1200" loading="lazy" />
               </button>
               <div class="content-body">
-                <p>Due slide del report con cui venivano presentate le startup analizzate: la struttura dell'analisi e la sintesi visiva dei risultati, tra punti di forza e criticità.</p>
+                <p>Ricerca di mercato automotive, con raccolta e selezione delle informazioni su aziende e operatori, e risultati presentati in slide Canva strutturate e leggibili.</p>
                 <p class="zoom-hint"><span aria-hidden="true">⤢</span> Tocca l'immagine per sfogliare le 2 slide del report</p>
               </div>
             </article>
@@ -761,9 +815,9 @@
             <h3>IFTS – Tecnico Data Analyst per il Marketing</h3>
             <p class="path-place">IFOA</p>
             <div class="path-story">
-              <p>È il percorso che sto completando e che mi ha permesso di approfondire database, SQL, Business Intelligence, Power BI e Tableau. Il project work su Modena Food Boutique ne è stata un'applicazione pratica, tra analisi di mercato, lavoro sui dati e dashboard.</p>
+              <p>Percorso IFTS in Data Analysis per il Marketing, in corso: approfondimento di database, SQL, Business Intelligence e Power BI, con Tableau in apprendimento. Il project work su Modena Food Boutique ne è stata l’applicazione pratica, tra analisi di mercato, lavoro sui dati e dashboard.</p>
             </div>
-            <a class="project-link" href="#progetto-modena-food-boutique">Guarda il project work Modena Food Boutique ↑</a>
+            <a class="project-link" href="#progetto-modena-food-boutique">→ Project work: Modena Food Boutique</a>
           </div>
         </article>
 
@@ -773,9 +827,9 @@
             <h3>Content Editor &amp; Data Analyst</h3>
             <p class="path-place">NETRIBE GROUP</p>
             <div class="path-story">
-              <p>Durante il tirocinio ho scritto contenuti per LinkedIn e per la comunicazione interna su Microsoft Teams, realizzando anche le grafiche per alcuni post LinkedIn e per i contenuti interni, con Canva e strumenti AI, in occasione del rebranding del Gruppo. Parallelamente ho seguito l'andamento delle quattro pagine LinkedIn e, per rendere più semplice l'analisi dei dati, ho progettato LinkedIn Analytics, una web app per riunire e confrontare le rilevazioni, realizzata con l'aiuto dell'AI per la parte di codice.</p>
+              <p>Supporto alla comunicazione del rebranding del Gruppo: contenuti per LinkedIn e comunicazione interna su Viva Engage (accessibile tramite Microsoft Teams), con grafiche per alcuni post LinkedIn e per i contenuti interni realizzate con Canva e strumenti AI. Monitoraggio dell’andamento delle quattro pagine LinkedIn e progettazione di LinkedIn Analytics, web app per riunire e confrontare le rilevazioni, con supporto dell’AI per la parte di codice.</p>
             </div>
-            <a class="project-link" href="#progetto-linkedin-analytics">Guarda il progetto LinkedIn Analytics ↑</a>
+            <a class="project-link" href="#progetto-linkedin-analytics">→ Progetto: LinkedIn Analytics</a>
           </div>
         </article>
 
@@ -785,7 +839,7 @@
             <h3>Tirocinio in comunicazione</h3>
             <p class="path-place">Tech-Up Accelerator</p>
             <div class="path-story">
-              <p>È stata la mia prima esperienza in ambito comunicazione, durante il percorso universitario. Ho scritto contenuti per LinkedIn, svolto ricerche di mercato e realizzato la parte grafica del report di scouting dedicato alle startup.</p>
+              <p>Prima esperienza in ambito comunicazione durante il percorso universitario: contenuti per LinkedIn, ricerche di mercato nel settore automotive e attività di scouting su aziende e operatori. Curata anche grafica e impaginazione con Canva del report di scouting dedicato alle startup.</p>
             </div>
           </div>
         </article>
@@ -793,108 +847,132 @@
         <article class="path-item">
           <p class="path-when">2019 – 2025<span class="path-type">Università</span></p>
           <div class="path-main">
-            <h3>Laurea triennale in Marketing e Organizzazione d'Impresa (MOI)</h3>
-            <p class="path-place">Università di Modena e Reggio Emilia, Dipartimento di Comunicazione ed Economia</p>
+            <h3>Laurea triennale in Marketing e Organizzazione d'Impresa (L18 - Economia e Gestione Aziendale)</h3>
+            <p class="path-place">Università di Modena e Reggio Emilia</p>
             <div class="path-story">
-              <p>Al Dipartimento di Comunicazione ed Economia, a Reggio Emilia, ho costruito la base con cui oggi guardo aziende, mercati e comunicazione. È da lì che sono partite le prime esperienze con i contenuti, e poi la domanda che mi ha portato verso i dati: cosa succede dopo la pubblicazione?</p>
+              <p>Percorso economico-aziendale con focus su marketing strategico e operativo, comunicazione d’impresa e organizzazione aziendale. Il piano di studi include economia aziendale, controllo di gestione, analisi dei mercati e statistica per l’analisi dei dati.</p>
             </div>
           </div>
         </article>
+      </div>
+
+      <div class="certifications" aria-labelledby="certificazioni-title">
+        <h3 id="certificazioni-title">Certificazioni</h3>
+        <p class="certifications-intro">Formazione complementare al percorso universitario e professionale.</p>
+        <ul class="cert-list">
+          <li>
+            <strong>Digital Skills: Digital Marketing</strong>
+            <p class="cert-meta">Accenture · FutureLearn · Dicembre 2026 · Formazione gratuita</p>
+            <p>Panoramica delle principali strategie e tecniche di marketing digitale, tra cui SEO, social media, content marketing, pubblicità online ed email marketing. Focus sull'integrazione dei diversi canali e sull'utilizzo dei dati per raggiungere i clienti.</p>
+          </li>
+          <li>
+            <strong>AI Fluency: Framework and Foundations</strong>
+            <p class="cert-meta">Anthropic · Claude Academy · Dicembre 2026 · Formazione gratuita</p>
+            <p>Introduzione alla collaborazione con l'intelligenza artificiale generativa: utilizzo del framework 4D per definire le attività da affidare all'AI, comunicare le richieste, valutare i risultati e utilizzare questi strumenti in modo responsabile.</p>
+          </li>
+          <li>
+            <strong>ICDL Base</strong>
+            <p class="cert-meta">Computer Essentials · Online Essentials · Word Processing · Spreadsheets</p>
+            <p>Competenze informatiche di base: utilizzo del computer, gestione di file e cartelle, navigazione web e posta elettronica, elaborazione testi e utilizzo di fogli di calcolo.</p>
+          </li>
+          <li>
+            <strong>Sicurezza sul lavoro – Modulo generale</strong>
+            <p class="cert-meta">D.Lgs. 81/2008</p>
+            <p>Formazione sui principi di salute e sicurezza sul lavoro, con approfondimento dei concetti di rischio, danno, prevenzione e protezione, dell'organizzazione della sicurezza aziendale e dei diritti e doveri dei lavoratori.</p>
+          </li>
+          <li>
+            <strong>Sicurezza sul lavoro – Modulo specifico rischio basso</strong>
+            <p class="cert-meta">Videoterminali · Postura · Emergenze</p>
+            <p>Formazione sui principali rischi negli ambienti di lavoro a basso rischio e sulle relative misure di prevenzione, con attenzione alla postazione di lavoro, all'utilizzo dei videoterminali, alla postura e alla gestione delle emergenze.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section id="competenze" aria-labelledby="competenze-title">
       <div class="section-head">
         <span class="kicker">04 · Cosa so fare</span>
-        <h2 id="competenze-title">Competenze e ambiti di esperienza</h2>
-        <p>Tre aree, con la prova di ciascuna.</p>
+        <h2 id="competenze-title">Competenze</h2>
+        <p>Cosa ho usato, dove, e cosa sto ancora imparando.</p>
       </div>
 
       <div class="skills">
         <article class="skill-area">
           <h3><span class="area-num">01</span> Contenuti</h3>
+          <p class="area-sub">Testi, grafiche e comunicazione interna.</p>
           <ul class="skill-list">
             <li>
-              <div class="skill-top">
-                <p class="what">Post LinkedIn</p>
-                <span class="skill-tags"><span class="skill-tag">Aziendale</span></span>
-              </div>
-              <p class="where">Circa 5 post per NETRIBE, più i contenuti Tech-Up.</p>
+              <div class="skill-top"><p class="what">Contenuti LinkedIn</p><span class="skill-tag">Azienda</span></div>
+              <p class="where">5 post NETRIBE + contenuti Tech-Up.</p>
+              <p class="skill-tech">Social · Copy</p>
             </li>
             <li>
-              <div class="skill-top">
-                <p class="what">Comunicazione interna</p>
-                <span class="skill-tags"><span class="skill-tag">Aziendale</span></span>
-              </div>
-              <p class="where">Circa 10 contenuti su Microsoft Teams, testo e grafica: rebranding e fiera di settore.</p>
+              <div class="skill-top"><p class="what">Comunicazione interna</p><span class="skill-tag">Azienda</span></div>
+              <p class="where">10 contenuti su Viva Engage (Microsoft Teams) per rebranding e fiera.</p>
+              <p class="skill-tech">Rebranding · Internal comms</p>
             </li>
             <li>
-              <div class="skill-top">
-                <p class="what">Grafiche</p>
-                <span class="skill-tags"><span class="skill-tag">Aziendale</span></span>
-              </div>
-              <p class="where">Per alcuni post LinkedIn NETRIBE e per la comunicazione interna, con Canva e strumenti AI; parte grafica anche del report di scouting startup per Tech-Up.</p>
+              <div class="skill-top"><p class="what">Grafica e strumenti</p><span class="skill-tag">Azienda</span></div>
+              <p class="where">Grafiche e impaginazione per post, contenuti interni e report di scouting con Canva e AI; montaggio contenuti digitali con CapCut.</p>
+              <p class="skill-tech">Canva · CapCut · AI</p>
             </li>
           </ul>
         </article>
 
         <article class="skill-area skill-area--data">
-          <h3><span class="area-num">02</span> Dati e strumenti</h3>
+          <h3><span class="area-num">02</span> Dati</h3>
+          <p class="area-sub">Dashboard, database e una web app.</p>
           <ul class="skill-list">
             <li>
-              <div class="skill-top">
-                <p class="what">Python (basi) + AI</p>
-                <span class="skill-tags"><span class="skill-tag">Aziendale</span></span>
-              </div>
-              <p class="where">Decisioni su dati, analisi e grafici mie; AI per codice ed elaborazione nella web app LinkedIn Analytics. <a href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer">Demo video ↗</a></p>
+              <div class="skill-top"><p class="what">Power BI</p><span class="skill-tag skill-tag--project">Project work</span></div>
+              <p class="where">3 dashboard di gruppo su dati simulati per Modena Food Boutique.</p>
+              <p class="skill-tech">Power BI · Data viz</p>
             </li>
             <li>
-              <div class="skill-top">
-                <p class="what">Power BI</p>
-                <span class="skill-tags"><span class="skill-tag skill-tag--project">Project work</span></span>
-              </div>
-              <p class="where">3 dashboard di gruppo su dati simulati, Modena Food Boutique.</p>
+              <div class="skill-top"><p class="what">LinkedIn Analytics (web app)</p><span class="skill-tag">Azienda</span></div>
+              <p class="where">Web app per analizzare più file e confrontare le pagine LinkedIn; dashboard che mostrano cosa funziona meglio e cosa meno, senza farlo a mano. Ideazione, dati e grafici miei; AI a supporto del codice.</p>
+              <p class="skill-link"><a href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer">Demo video <span aria-hidden="true">↗</span></a></p>
+              <p class="skill-tech">Python · Pandas · Streamlit</p>
             </li>
             <li>
-              <div class="skill-top skill-top--stack">
-                <p class="what">SQL · MySQL · Tableau</p>
-                <span class="skill-tags"><span class="skill-tag skill-tag--project">Project work</span><span class="skill-tag skill-tag--learning">In apprendimento</span></span>
-              </div>
-              <p class="where">Database relazionale IFTS, lavoro di gruppo. Tableau in studio, non ancora in un progetto.</p>
+              <div class="skill-top"><p class="what">Database vendite e clienti</p><span class="skill-tag skill-tag--project">Project work</span></div>
+              <p class="where">Project work IFTS, lavoro di gruppo.</p>
+              <p class="skill-tech">SQL · MySQL</p>
             </li>
           </ul>
+          <p class="skill-learning">In apprendimento: <strong>Tableau</strong></p>
         </article>
 
         <article class="skill-area skill-area--marketing">
-          <h3><span class="area-num">03</span> Marketing e ricerca</h3>
+          <h3><span class="area-num">03</span> Marketing</h3>
+          <p class="area-sub">Mercato, concorrenti e lettura dei risultati.</p>
           <ul class="skill-list">
             <li>
-              <div class="skill-top">
-                <p class="what">Concorrenti, PEST e SWOT</p>
-                <span class="skill-tags"><span class="skill-tag skill-tag--project">Project work</span></span>
-              </div>
-              <p class="where">Analisi mia per Modena Food Boutique.</p>
+              <div class="skill-top"><p class="what">Ricerche di mercato e scouting</p><span class="skill-tag">Azienda</span></div>
+              <p class="where">Automotive a Tech-Up: aziende, operatori, selezione informazioni.</p>
+              <p class="skill-tech">Ricerca · Analisi</p>
             </li>
             <li>
-              <div class="skill-top">
-                <p class="what">Buyer persona e Customer Journey</p>
-                <span class="skill-tags"><span class="skill-tag skill-tag--project">Project work</span></span>
-              </div>
-              <p class="where">Profili e percorso del cliente, focus target 18–30 anni.</p>
+              <div class="skill-top"><p class="what">Analisi competitiva e di contesto</p><span class="skill-tag skill-tag--project">Project work</span></div>
+              <p class="where">Concorrenti, PEST e SWOT per Modena Food Boutique.</p>
+              <p class="skill-tech">Analisi strategica</p>
             </li>
             <li>
-              <div class="skill-top">
-                <p class="what">Ricerche di mercato</p>
-                <span class="skill-tags"><span class="skill-tag">Aziendale</span></span>
-              </div>
-              <p class="where">Tech-Up: scouting startup e studio sul riciclo di componenti auto.</p>
+              <div class="skill-top"><p class="what">Buyer persona e Customer Journey</p><span class="skill-tag skill-tag--project">Project work</span></div>
+              <p class="where">Profili e percorso cliente, focus 18–30 anni.</p>
+              <p class="skill-tech">Marketing · Comms</p>
+            </li>
+            <li>
+              <div class="skill-top"><p class="what">Monitoraggio performance LinkedIn</p><span class="skill-tag">Azienda</span></div>
+              <p class="where">Confronto post per impression, CTR, CPC, like e commenti.</p>
+              <p class="skill-tech">KPI · Reporting</p>
             </li>
           </ul>
         </article>
       </div>
 
       <p class="skill-foot">
-        <span><strong>Strumenti:</strong> Canva · strumenti AI · CapCut · Microsoft Office</span>
+        <span><strong>Produttività:</strong> Microsoft Excel · Microsoft Word · Microsoft PowerPoint · Google Forms</span>
         <span><strong>Lingue:</strong> Italiano madrelingua · Inglese A2–B1, buona comprensione · Tedesco A1</span>
       </p>
     </section>
@@ -940,7 +1018,7 @@
       'modena-pres': { title: 'Modena Food Boutique · Presentazione', prefix: 'assets/pages/modena-pres-', count: 22 },
       'modena-rel': { title: 'Modena Food Boutique · Relazione', prefix: 'assets/pages/modena-rel-', count: 13 },
       'post-techup-bando': { title: 'Tech-Up Accelerator · Bando per startup cooperative', files: ['assets/contenuto-techup-bando.jpg'] },
-      'report-techup-scouting': { title: 'Tech-Up Accelerator · Report grafico di scouting', files: ['assets/contenuto-techup-report-scouting.jpg', 'assets/contenuto-techup-report-struttura.jpg'] },
+      'report-techup-scouting': { title: 'Tech-Up Accelerator · Report di scouting', files: ['assets/contenuto-techup-report-scouting.jpg', 'assets/contenuto-techup-report-struttura.jpg'] },
       'post-netribe-sito': { title: 'NETRIBE GROUP · Annuncio del nuovo sito web', files: ['assets/contenuto-netribe-linkedin-sito.jpg'] },
       'post-netribe-ecomondo': { title: 'NETRIBE GROUP · Cosa vedremo a Ecomondo', files: ['assets/contenuto-netribe-teams-ecomondo.jpg'] }
     };

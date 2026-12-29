@@ -1,26 +1,23 @@
 # Portfolio di Alessandro Vuozzo
 
-Sito statico pronto per GitHub Pages: `index.html` e la cartella `assets/` con tutte le immagini e le gallerie dei documenti.
+Sito statico per GitHub Pages: `index.html` nella radice e cartella `assets/` con immagini e gallerie dei documenti (57 pagine sfogliabili).
 
-## Come pubblicarlo su GitHub Pages
+Pacchetto aggiornato al 29 dicembre 2026 con la revisione del portfolio: presentazione e posizionamento aggiornati, progetti e contenuti rivisti, sezione competenze in tre colonne, esperienze e formazione aggiornate e certificazioni inserite. Il sito non usa cookie di profilazione, analytics, font esterni o embed che si caricano automaticamente; YouTube e LinkedIn si aprono solo selezionando i rispettivi link.
 
-1. Vai su [github.com](https://github.com) e accedi (o crea un account gratuito).
-2. Clicca **New** (o il pulsante **+** in alto a destra → **New repository**).
-3. Dai un nome al repository, per esempio `portfolio`. Lascialo **Public** e clicca **Create repository**.
-4. Scompatta il file ZIP sul computer.
-5. Nella pagina del repository vuoto clicca **uploading an existing file** (oppure **Add file → Upload files**).
-6. Trascina dentro **il contenuto** della cartella scompattata — `index.html`, `README.md`, `.nojekyll` e la cartella `assets` — non la cartella stessa e non il file ZIP. `index.html` deve stare nella radice del repository.
-7. Clicca **Commit changes** e aspetta che il caricamento finisca (sono circa 10 MB di immagini).
-8. Vai su **Settings → Pages**.
-9. In **Build and deployment**, alla voce **Branch**, scegli `main` e cartella `/ (root)`, poi clicca **Save**.
-10. Dopo qualche minuto il sito sarà online all'indirizzo:
+## Aggiornare il repository esistente
 
-   `https://TUO-NOME-UTENTE.github.io/portfolio/`
+Repository: **Portfolio-Alessandro-Vuozzo** (account GitHub Alessandro-988). GitHub Pages è già attivo da branch `main`, cartella `/ (root)`: non serve ricreare il repository né cambiare le impostazioni.
 
-   (sostituisci `TUO-NOME-UTENTE` con il tuo username GitHub e `portfolio` con il nome che hai dato al repository).
+1. Scompatta questo ZIP sul computer.
+2. Apri il repository su GitHub e clicca **Add file → Upload files**.
+3. Per questa revisione basta caricare `index.html` e `README.md` scompattati, lasciando `index.html` nella radice del repository, poi cliccare **Commit changes**. Gli asset sono gli stessi già presenti online.
+4. In alternativa, per sostituire l'intero pacchetto, trascina **il contenuto** della cartella scompattata, non lo ZIP e non la cartella che lo contiene: `index.html`, `README.md`, `.nojekyll` e la cartella `assets`.
+5. Se il computer non seleziona la cartella `assets` insieme agli altri file, fai due caricamenti separati:
+   - prima `index.html` e `README.md`, poi **Commit changes**;
+   - poi di nuovo **Add file → Upload files** e trascina da sola l'intera cartella `assets`, senza aprirla e senza selezionare i file al suo interno, così GitHub conserva la struttura `assets/pages/...`. Poi **Commit changes**.
+6. Dopo il commit, GitHub Pages si aggiorna da solo in pochi minuti. Se vedi ancora la versione vecchia, ricarica la pagina svuotando la cache del browser.
 
 ## Note
 
-- Il pulsante **Guarda su YouTube** e i link a email e LinkedIn puntano già agli indirizzi pubblici presenti nel sito.
-- Per aggiornare il sito in futuro: carica i nuovi file nel repository con **Add file → Upload files** (sovrascrivono quelli con lo stesso nome) e fai **Commit changes**. GitHub Pages si aggiorna da solo in pochi minuti.
-- Il repository è pubblico: chiunque può vedere i file. Nel pacchetto ci sono solo i contenuti già pubblici del portfolio, nessun dato privato aggiuntivo.
+- Il pulsante video e i link a email e LinkedIn puntano agli indirizzi pubblici già presenti nel sito.
+- Il repository è pubblico: chiunque può vedere i file. Nel pacchetto ci sono solo i contenuti già pubblici del portfolio, nessun dato privato aggiuntivo e nessun CV scaricabile.
