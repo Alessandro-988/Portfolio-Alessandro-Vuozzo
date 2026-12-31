@@ -146,75 +146,171 @@
   #progetti .section-head{margin-bottom:28px}
   #progetti .section-head h2{font-size:clamp(2.3rem,5vw,3.4rem)}
   #progetti .section-head p{margin-top:10px}
-  .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
-  @media (max-width:900px){.projects{grid-template-columns:minmax(0,1fr)}}
+  .projects{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
   .project-card{
     background:var(--paper);border:1px solid var(--line);border-radius:26px;
     box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:96px;
   }
   .project-card--featured{border-color:rgba(255,138,112,.55)}
-  .pc-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#101c33;cursor:pointer;font:inherit;text-align:left;text-decoration:none}
-  .pc-cover img{width:100%;height:100%;object-fit:cover;display:block}
-  .pc-stamp-row{display:flex;padding:14px 16px 12px}
-  .pc-cover-label{
-    position:absolute;left:14px;bottom:14px;background:rgba(16,22,30,.88);color:#fff;
-    font-size:.86rem;font-weight:800;padding:8px 14px;border-radius:999px;max-width:calc(100% - 28px);
+  .pc-main{display:grid;grid-template-columns:minmax(280px,38%) minmax(0,1fr);align-items:stretch}
+  .pc-side{
+    min-width:0;padding:20px;background:var(--paper-2);
+    border-right:1px solid var(--line);
+    display:flex;flex-direction:column;gap:12px;
   }
+  .pc-stamp-row{display:flex}
   .stamp{
     display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
     padding:6px 12px;border:1.5px solid currentColor;border-radius:999px;
   }
   .stamp.coral{color:var(--coral);background:var(--soft-rose)}
   .stamp.mustard{color:var(--mustard);background:#3d321b}
-  .pc-body{padding:24px 26px 26px}
-  @media (max-width:560px){.pc-body{padding:20px 18px 22px}}
-  .pc-body h3{font-size:clamp(1.85rem,3.4vw,2.3rem)}
-  .pc-where{font-weight:700;color:var(--muted);font-size:.94rem;margin-top:6px}
-  .pc-block{margin-top:18px}
-  .pc-block h4{margin:0 0 5px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
-  .project-card--modena .pc-block h4{color:var(--mustard)}
-  .pc-block p{color:var(--muted);font-size:1rem;line-height:1.58}
-  .pc-mine{background:var(--soft-rose);border-radius:16px;padding:15px 17px}
-  .project-card--modena .pc-mine{background:#3d321b}
-  .pc-mine p{color:var(--ink)}
-  .key-data{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-    margin:20px 0 0;padding:17px 0;list-style:none;
+  .pc-cover{
+    display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;background:#101c33;cursor:pointer;font:inherit;text-align:left;text-decoration:none;
+  }
+  .pc-cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+  .pc-cover-caption{
+    display:block;padding:8px 12px;background:var(--paper);
+    font-size:.85rem;font-weight:800;line-height:1.4;color:var(--ink);
+  }
+  .pc-body{min-width:0;padding:20px 22px 18px}
+  .pc-body h3{font-size:clamp(1.8rem,3vw,2.15rem)}
+  .pc-where{font-weight:700;color:var(--muted);font-size:.93rem;margin-top:5px;line-height:1.45}
+  .pc-demo-label{
+    display:inline-flex;align-items:center;gap:8px;margin-top:11px;
+    padding:5px 12px;border:1.5px solid var(--coral);border-radius:999px;
+    background:var(--soft-rose);color:var(--ink);
+    font-size:.8rem;font-weight:750;line-height:1.4;
+  }
+  .pc-demo-label::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--coral);transform:rotate(12deg)}
+  .pc-rows{margin-top:15px;display:grid;gap:11px}
+  .pc-row{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;align-items:baseline}
+  .pc-row h4{margin:0;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--coral);line-height:1.4}
+  .pc-row p{color:var(--muted);font-size:.97rem;line-height:1.48}
+  .pc-numbers{
+    margin-top:14px;padding:9px 0;
     border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);
+    font-size:.88rem;font-weight:700;line-height:1.45;color:var(--muted);
   }
-  .key-data strong{
-    display:block;font-family:var(--serif);font-weight:800;
-    font-size:2rem;line-height:1;color:var(--coral);letter-spacing:-.02em;
-  }
-  .project-card--modena .key-data strong{color:var(--mustard)}
-  .key-data span{display:block;margin-top:6px;color:var(--muted);font-size:.84rem;font-weight:700;line-height:1.4}
-  @media (max-width:560px){.key-data{gap:8px}.key-data strong{font-size:1.6rem}.key-data span{font-size:.8rem}}
-  .pc-insight{margin-top:17px;background:var(--soft-blue);border-radius:14px;padding:13px 16px;font-weight:650;line-height:1.55}
-  .project-card--modena .pc-insight{background:var(--soft-teal)}
-  .pc-insight strong{color:var(--blue)}
-  .project-card--modena .pc-insight strong{color:var(--teal)}
-  .pc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .pc-reflect{margin-top:13px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+  .pc-reflect h4{margin:0 0 4px;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--coral);line-height:1.4}
+  .pc-reflect p{color:var(--muted);font-size:.89rem;line-height:1.5}
+  .pc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
   .pc-actions a,.pc-actions button{
-    min-height:48px;display:inline-flex;align-items:center;gap:8px;
-    padding:11px 18px;border-radius:999px;font-weight:800;font-size:.95rem;
+    min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:9px 16px;border-radius:999px;font-weight:800;font-size:.91rem;line-height:1.3;
     border:1.5px solid var(--ink);background:transparent;color:var(--ink);
-    cursor:pointer;font-family:inherit;text-decoration:none;transition:transform .15s ease;
+    cursor:pointer;font-family:inherit;text-decoration:none;
     touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   }
-  .pc-actions a:hover,.pc-actions button:hover{transform:translateY(-2px)}
   .pc-actions .primary{background:var(--coral-deep);border-color:var(--coral-deep);color:#fff}
   .pc-actions small{font-weight:650;opacity:.75}
-  .pc-details{margin-top:20px;border-top:1px solid var(--line)}
-  .pc-details summary{
-    min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:14px;
-    padding:10px 2px 2px;cursor:pointer;list-style:none;
-    font-weight:800;color:var(--coral);touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  .pc-actions .toggle-sign{font-family:var(--serif);font-size:1.25rem;line-height:1;color:var(--coral)}
+
+  /* Schede progetto: anteprima, strumenti, metadati e materiali */
+  .project-card--featured .pc-main,.project-card--modena .pc-main{grid-template-columns:minmax(300px,40%) minmax(0,1fr)}
+  .project-card--featured .pc-row p strong,.project-card--modena .pc-row p strong{color:var(--ink);font-weight:750}
+  .project-card--featured .pc-side,.project-card--modena .pc-side{justify-content:space-between}
+  .project-card--modena{border-color:rgba(239,189,85,.45)}
+  .project-card--modena .pc-row h4,.project-card--modena .pc-tech h4{color:var(--mustard)}
+  .project-card--modena .pc-demo-label{border-color:var(--mustard);background:#3d321b}
+  .project-card--modena .pc-demo-label::before{background:var(--mustard)}
+  .pc-cover-caption--modena{
+    display:flex;align-items:center;gap:9px;padding:10px 13px;
+    background:var(--mustard);color:#10161e;font-size:.92rem;transition:background .15s ease;
   }
-  .project-card--modena .pc-details summary{color:var(--mustard)}
-  .pc-details summary::-webkit-details-marker{display:none}
-  .pc-details summary::after{content:"+";font-family:var(--serif);font-size:1.5rem;line-height:1;flex:none}
-  .pc-details[open] summary::after{content:"–"}
-  .pc-details-body{padding-top:14px;display:grid;gap:18px}
+  .pc-cover-caption--modena small{margin-left:auto;font-weight:700;white-space:nowrap}
+  .project-card--modena .pc-cover:hover{border-color:var(--mustard)}
+  .project-card--modena .pc-cover:hover .pc-cover-caption--modena,
+  .project-card--modena .pc-cover:focus-visible .pc-cover-caption--modena{background:#f4cb74;color:#10161e}
+  .project-card--modena .pc-material--primary{background:var(--mustard);border-color:var(--mustard);color:#10161e}
+  .project-card--modena .pc-material--primary span{color:rgba(16,22,30,.85)}
+  .project-card--modena .pc-material:hover,.project-card--modena .pc-material:focus-visible{border-color:var(--mustard);background:rgba(239,189,85,.07)}
+  .project-card--modena .pc-material--primary:hover,.project-card--modena .pc-material--primary:focus-visible{background:#f4cb74;border-color:#f4cb74}
+  .project-card--modena .pc-material--details .toggle-sign{color:var(--mustard)}
+  /* Tre materiali: presentazione e documento affiancati, dettagli a tutta larghezza */
+  .project-card--modena .pc-materials{grid-auto-rows:auto}
+  .project-card--modena .pc-material--details{grid-column:1/-1;min-height:0}
+  .pc-cover--video{position:relative}
+  /* Miniatura intera nel suo formato 16:9, adattata alla larghezza della colonna.
+     Il play stampato nella copertina è piccolo: la barra sotto rende chiaro
+     che la copertina è cliccabile e porta al video. */
+  .pc-cover--video img{aspect-ratio:16/9;object-fit:cover;transition:transform .18s ease,filter .18s ease}
+  .pc-cover--video:hover img,.pc-cover--video:focus-visible img{transform:scale(1.02);filter:brightness(1.06)}
+  .pc-cover-caption--video{
+    display:flex;align-items:center;gap:9px;padding:10px 13px;
+    background:#c94a30;color:#fff;font-size:.92rem;transition:background .15s ease;
+  }
+  .pc-cover-caption--video .play{
+    flex:none;width:26px;height:26px;display:grid;place-items:center;
+    border-radius:50%;background:#fff;color:#c94a30;font-size:.66rem;padding-left:2px;
+  }
+  .pc-cover-caption--video small{margin-left:auto;font-weight:700;opacity:.92;white-space:nowrap}
+  .pc-cover.pc-cover--video:hover .pc-cover-caption--video,
+  .pc-cover.pc-cover--video:focus-visible .pc-cover-caption--video{background:#bf452c;color:#fff}
+  .pc-tech{margin-top:6px;padding-top:15px;border-top:1px dashed var(--line)}
+  .pc-tech h4{margin:0;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--coral);line-height:1.4}
+  /* Colonna etichette larga quanto la più lunga (es. PRESENTAZIONE),
+     condivisa da tutte le righe: nessuna etichetta va a capo a metà parola */
+  .pc-tech dl{margin:11px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 12px;align-items:baseline}
+  .pc-tech dl > div{display:contents}
+  .pc-tech dt{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.4;white-space:nowrap}
+  .pc-tech dd{margin:0;font-size:.9rem;font-weight:700;line-height:1.45;color:#dbe4ec}
+  .pc-tech dd strong{color:var(--ink)}
+  .pc-tech dd span{font-weight:600;color:var(--muted)}
+  .pc-meta{
+    margin:0;padding-top:15px;border-top:1px dashed var(--line);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;
+  }
+  .pc-meta dt{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+  .pc-meta dd{margin:3px 0 0;font-size:.88rem;font-weight:700;line-height:1.4;color:#dbe4ec}
+  .pc-materials{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;
+    align-items:stretch;gap:10px;margin-top:18px;
+  }
+  .pc-material{
+    height:100%;min-height:104px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+    padding:13px 15px;border:1.5px solid var(--ink);border-radius:16px;
+    background:transparent;color:var(--ink);font:inherit;text-align:left;text-decoration:none;
+    cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .pc-material strong{font-size:.96rem;font-weight:800;line-height:1.35}
+  .pc-material strong small{font-weight:650;opacity:.75;white-space:nowrap}
+  .pc-material span{color:#c7d2dd;font-size:.86rem;font-weight:550;line-height:1.45}
+  .pc-material--primary{background:#c94a30;border-color:#c94a30;color:#fff}
+  .pc-material--primary span{color:rgba(255,255,255,.94)}
+  .pc-material--details{border-style:dashed;border-color:#46586c}
+  .pc-material--details strong{color:#dbe4ec}
+  .pc-material--details .toggle-sign{font-family:var(--serif);font-size:1.25rem;line-height:1;color:var(--coral)}
+  .pc-material:hover,.pc-material:focus-visible{border-color:var(--coral);background:rgba(255,138,112,.07)}
+  .pc-material--primary:hover,.pc-material--primary:focus-visible{background:#bf452c;border-color:#bf452c}
+  @media (max-width:820px){
+    .project-card--featured .pc-main,.project-card--modena .pc-main{grid-template-columns:minmax(0,1fr)}
+    .pc-meta{margin-top:6px}
+  }
+  @media (max-width:560px){
+    .pc-materials{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+    .pc-material{min-height:0}
+    .pc-meta{gap:12px 16px}
+  }
+  .pc-details-panel{border-top:1px solid var(--line);padding:20px 22px 24px}
+  .pc-details-panel[hidden]{display:none}
+  .pc-details-body{max-width:840px;display:grid;gap:18px}
+  @media (max-width:820px){
+    .pc-main{grid-template-columns:minmax(0,1fr)}
+    .pc-side{padding:16px 16px 14px;border-right:0;border-bottom:1px solid var(--line)}
+    .pc-body{padding:17px 18px 18px}
+    .pc-details-panel{padding:18px 18px 22px}
+  }
+  @media (max-width:560px){
+    .pc-row{grid-template-columns:104px minmax(0,1fr);gap:11px}
+    .pc-row p{font-size:.95rem}
+    .pc-reflect{grid-template-columns:minmax(0,1fr);gap:12px}
+    .pc-actions a,.pc-actions button{flex:1 1 auto}
+    .pc-demo-label{font-size:.78rem}
+  }
   .demo-note{
     margin:0;background:var(--soft-blue);border:1.5px solid var(--blue);
     border-radius:16px;padding:15px 18px;font-weight:750;font-size:1rem;line-height:1.55;
@@ -231,6 +327,7 @@
   .pfr ul{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:7px;color:var(--muted)}
   .pfr li{position:relative;padding-left:20px}
   .pfr li::before{content:"";position:absolute;left:0;top:.58em;width:8px;height:8px;border-radius:2px;background:var(--mustard);transform:rotate(12deg)}
+  .project-card--featured .pfr li::before{background:var(--coral)}
   .pfr strong{color:var(--ink)}
   .mine-box{background:var(--soft-rose);border-radius:16px;padding:16px 18px}
   .project-card--modena .mine-box{background:#3d321b}
@@ -410,9 +507,8 @@
   /* Micro-coerenza: hover card cliccabili e affordance dei link */
   .project-card,.content-card{transition:border-color .15s ease,box-shadow .15s ease}
   .project-card:hover,.content-card:hover{border-color:#46586c;box-shadow:0 20px 50px rgba(0,0,0,.38)}
-  .pc-cover img{transition:transform .2s ease}
-  .pc-cover:hover img{transform:scale(1.015)}
-  .pc-cover:hover .pc-cover-label{background:var(--coral-deep)}
+  .pc-cover:hover{border-color:var(--coral)}
+  .pc-cover:hover .pc-cover-caption{color:var(--coral)}
   .hero-links a:hover,.pc-actions a:hover,.pc-actions button:hover{border-color:var(--coral)}
   .hero-links a:first-child:hover,.pc-actions .primary:hover{background:#d94f33;border-color:#d94f33}
   .path-main .project-link,.skill-link a,.closing .contact-mail{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
@@ -527,47 +623,97 @@
 
       <div class="projects">
         <article class="project-card project-card--featured" id="progetto-linkedin-analytics">
-          <div class="pc-stamp-row"><span class="stamp coral">In azienda</span></div>
-          <a class="pc-cover" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer" aria-label="Guarda su YouTube il video demo di LinkedIn Analytics">
-            <img src="assets/video-linkedin-analytics.jpg" alt="Copertina del video demo di LinkedIn Analytics: follower, pubblico e post in una sola web app" width="1280" height="720" />
-            <span class="pc-cover-label">▶ Video demo su YouTube ↗</span>
-          </a>
-          <div class="pc-body">
-            <h3>LinkedIn Analytics</h3>
-            <p class="pc-where">NETRIBE GROUP · Content Editor &amp; Data Analyst · settembre–novembre 2026</p>
-
-            <div class="pc-block">
-              <h4>Il problema</h4>
-              <p>Quattro pagine LinkedIn da seguire durante il rebranding, con i dati esportati separatamente per pagina e periodo: a ogni rilevazione, confronti da ricostruire a mano tra file diversi.</p>
+          <div class="pc-main">
+            <div class="pc-side">
+              <div class="pc-stamp-row"><span class="stamp coral">In azienda</span></div>
+              <a class="pc-cover pc-cover--video" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer" aria-label="Guarda su YouTube il video demo di LinkedIn Analytics">
+                <img src="assets/video-linkedin-analytics.jpg" alt="Copertina del video demo di LinkedIn Analytics: follower, pubblico e post in una sola web app" width="1280" height="720" />
+                <span class="pc-cover-caption pc-cover-caption--video">
+                  <span class="play" aria-hidden="true">▶</span>
+                  Guarda il video
+                  <small>YouTube ↗</small>
+                </span>
+              </a>
+              <div class="pc-tech">
+                <h4>Tecnologie utilizzate</h4>
+                <dl>
+                  <div>
+                    <dt>Sviluppo</dt>
+                    <dd><strong>Python</strong> <span>con Streamlit e le librerie Pandas e Plotly</span></dd>
+                  </div>
+                  <div>
+                    <dt>Dati</dt>
+                    <dd><strong>LinkedIn Page Analytics</strong> <span>per gli export delle pagine</span></dd>
+                  </div>
+                  <div>
+                    <dt>Supporto</dt>
+                    <dd><strong>Tool di AI generativa</strong> <span>per codice ed elaborazione dei file</span></dd>
+                  </div>
+                </dl>
+              </div>
+              <dl class="pc-meta">
+                <div>
+                  <dt>Ruolo</dt>
+                  <dd>Content Editor &amp; Data Analyst</dd>
+                </div>
+                <div>
+                  <dt>Periodo</dt>
+                  <dd>Set–Nov 2026</dd>
+                </div>
+                <div>
+                  <dt>Tipo</dt>
+                  <dd>Progetto aziendale</dd>
+                </div>
+                <div>
+                  <dt>Output</dt>
+                  <dd>Web app + PoC + Demo</dd>
+                </div>
+              </dl>
             </div>
-
-            <div class="pc-block">
-              <h4>La soluzione</h4>
-              <p>Una web app locale che importa i file esportati da LinkedIn, archivia le rilevazioni e riunisce pagine, periodi e post in grafici e dashboard, in sei sezioni.</p>
+            <div class="pc-body">
+              <h3>LinkedIn Analytics</h3>
+              <p class="pc-where">NETRIBE GROUP · Content Editor &amp; Data Analyst · settembre–novembre 2026</p>
+              <p class="pc-demo-label">Demo con dati simulati · Replica funzionale dell'applicazione originale</p>
+              <div class="pc-rows">
+                <div class="pc-row">
+                  <h4>Problema</h4>
+                  <p>Durante il rebranding del Gruppo, seguire <strong>quattro pagine LinkedIn</strong> significava gestire diversi export Excel, difficili da consultare e confrontare nel tempo.</p>
+                </div>
+                <div class="pc-row">
+                  <h4>Progetto</h4>
+                  <p>Ho ideato una web app in Python per centralizzare i dati LinkedIn in <strong>dashboard interattive</strong>: ho definito aree di analisi, indicatori, grafici e modalità di lettura. L’AI ha supportato codice ed elaborazione file, mantenendo mie le scelte progettuali e analitiche.</p>
+                </div>
+                <div class="pc-row">
+                  <h4>Risultato</h4>
+                  <p>Uno <strong>strumento unico</strong> per analizzare follower, pubblico e performance dei contenuti, semplificando consultazione e confronto tra rilevazioni. Presentato a responsabile e colleghe a fine tirocinio.</p>
+                </div>
+                <div class="pc-row">
+                  <h4>Cosa migliorerei</h4>
+                  <p>Estendere il monitoraggio su più mesi e ampliare il <strong>campione per formato</strong> (carosello, immagine singola, video), per un’analisi comparativa più strutturata a supporto del piano editoriale.</p>
+                </div>
+              </div>
+              <div class="pc-materials">
+                <a class="pc-material pc-material--primary" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer">
+                  <strong>Guarda il video ↗</strong>
+                  <span>La web app in funzione: sezioni, navigazione e visualizzazione dei dati.</span>
+                </a>
+                <button class="pc-material" type="button" data-doc="poc">
+                  <strong>Proof of Concept <small>· 14 pagine</small></strong>
+                  <span>Problema, soluzione proposta e stima del tempo risparmiabile nella gestione e nell'analisi dei dati.</span>
+                </button>
+                <button class="pc-material" type="button" data-doc="tour">
+                  <strong>Tour della demo <small>· 8 pagine</small></strong>
+                  <span>Esplora le funzionalità della web app attraverso una presentazione visiva, con schermate e spiegazioni delle diverse sezioni.</span>
+                </button>
+                <button class="pc-material pc-material--details pc-details-toggle" type="button" data-details-toggle aria-expanded="false" aria-controls="dettagli-linkedin-analytics">
+                  <strong>Dettagli e gallerie <span class="toggle-sign" aria-hidden="true">+</span></strong>
+                  <span>Approfondimento sul progetto e gallerie dei documenti.</span>
+                </button>
+              </div>
             </div>
-
-            <div class="pc-block pc-mine">
-              <h4>Cosa permette di fare</h4>
-              <p>Vedere cosa funziona meglio e cosa meno senza rifare i confronti a mano. Mie le scelte su quali dati analizzare, come confrontarli e quali grafici mostrare; di Python conosco le basi, quindi l'AI mi ha aiutato con il codice.</p>
-            </div>
-
-            <ul class="key-data" aria-label="Numeri chiave di LinkedIn Analytics">
-              <li><strong>4</strong><span>pagine LinkedIn seguite</span></li>
-              <li><strong>2</strong><span>rilevazioni confrontate</span></li>
-              <li><strong>10</strong><span>post analizzati</span></li>
-            </ul>
-
-            <p class="pc-insight"><strong>Cosa emergeva:</strong> i post con testo e carosello rendevano meglio di quelli con testo e video o di solo testo.</p>
-
-            <div class="pc-actions">
-              <a class="primary" href="https://youtu.be/3-b55kKqF5w" target="_blank" rel="noopener noreferrer">▶ Guarda il video ↗</a>
-              <button type="button" data-doc="poc">Proof of Concept <small>14 pagine</small></button>
-              <button type="button" data-doc="tour">Tour della demo <small>8 pagine</small></button>
-            </div>
-
-            <details class="pc-details">
-              <summary>Dettagli, gallerie e nota privacy</summary>
-              <div class="pc-details-body">
+          </div>
+          <div class="pc-details-panel" id="dettagli-linkedin-analytics" hidden>
+            <div class="pc-details-body">
                 <p class="demo-note">Nota sulla privacy: i dati mostrati nel video e nei documenti sono simulati, non rappresentano dati aziendali reali e le aziende sono fittizie. La web app è identica a quella originale.</p>
                 <div class="pfr">
                   <div>
@@ -610,47 +756,89 @@
                   </figure>
                 </div>
                 <p class="gallery-hint">Tutte le pagine si sfogliano qui nel sito, con zoom per leggere i dettagli.</p>
-              </div>
-            </details>
+            </div>
           </div>
         </article>
 
         <article class="project-card project-card--modena" id="progetto-modena-food-boutique">
-          <div class="pc-stamp-row"><span class="stamp mustard">Project work di gruppo</span></div>
-          <button class="pc-cover" type="button" data-doc="modena-pres" aria-label="Sfoglia le 22 pagine della presentazione del project work Modena Food Boutique">
-            <img src="assets/preview-modena-cover.jpg" alt="Copertina della presentazione Modena Food Boutique: Eccellenze Emiliane, a casa tua, con il Duomo di Modena e prodotti tipici" width="1280" height="720" loading="lazy" />
-            <span class="pc-cover-label">Presentazione · sfoglia le 22 pagine</span>
-          </button>
-          <div class="pc-body">
-            <h3>Modena Food Boutique</h3>
-            <p class="pc-where">IFTS 2026 · caso studio di un e-commerce food premium</p>
-
-            <div class="pc-block">
-              <h4>Il problema</h4>
-              <p>Come avvicinare un e-commerce di specialità emiliane ai clienti più giovani, i 18–30enni, senza indebolire il legame con la tradizione?</p>
+          <div class="pc-main">
+            <div class="pc-side">
+              <div class="pc-stamp-row"><span class="stamp mustard">Project work di gruppo</span></div>
+              <button class="pc-cover" type="button" data-doc="modena-pres" aria-label="Sfoglia le 22 pagine della presentazione finale del project work Modena Food Boutique">
+                <img src="assets/preview-modena-cover.jpg" alt="Copertina della presentazione Modena Food Boutique: Eccellenze Emiliane, a casa tua, con il Duomo di Modena e prodotti tipici" width="1280" height="720" loading="lazy" />
+                <span class="pc-cover-caption pc-cover-caption--modena">
+                  Sfoglia la presentazione
+                  <small>22 pagine</small>
+                </span>
+              </button>
+              <div class="pc-tech">
+                <h4>Strumenti e metodi</h4>
+                <dl>
+                  <div>
+                    <dt>Analisi</dt>
+                    <dd><strong>Concorrenti, PEST e SWOT</strong> <span>buyer persona e Customer Journey</span></dd>
+                  </div>
+                  <div>
+                    <dt>Dati</dt>
+                    <dd><strong>MySQL e SQL</strong> <span>per il database, </span><strong>Power BI</strong> <span>per le dashboard (lavoro di gruppo)</span></dd>
+                  </div>
+                  <div>
+                    <dt>Presentazione</dt>
+                    <dd><strong>Canva</strong></dd>
+                  </div>
+                </dl>
+              </div>
+              <dl class="pc-meta">
+                <div>
+                  <dt>Tipo</dt>
+                  <dd>Project work di gruppo</dd>
+                </div>
+                <div>
+                  <dt>Output</dt>
+                  <dd>Documento finale, database, file Power BI e presentazione</dd>
+                </div>
+              </dl>
             </div>
-
-            <div class="pc-block pc-mine">
-              <h4>Il mio contributo</h4>
-              <p>Il processo: prima analisi di mercato e concorrenti, PEST e SWOT, buyer persona e Customer Journey, la parte che ho curato io; poi, con il gruppo, database MySQL e dashboard Power BI per leggere vendite, newsletter e campagne su dati simulati.</p>
+            <div class="pc-body">
+              <h3>Modena Food Boutique</h3>
+              <p class="pc-where">Project work IFTS · Tecnico Data Analyst per il Marketing – Big Data &amp; AI</p>
+              <p class="pc-demo-label">Dati simulati · Caso studio di gruppo, non commissionato dall’azienda</p>
+              <div class="pc-rows">
+                <div class="pc-row">
+                  <h4>Problema</h4>
+                  <p>La traccia chiedeva di capire come aumentare in 6 mesi le <strong>vendite ai clienti tra i 18 e i 30 anni</strong> di Modena e provincia e le loro iscrizioni alla newsletter, partendo dai dati di campagne e sito.</p>
+                </div>
+                <div class="pc-row">
+                  <h4>Progetto</h4>
+                  <p><strong>Il mio contributo:</strong> analisi dei concorrenti, PEST, SWOT, buyer persona e Customer Journey. Con il gruppo abbiamo costruito un database MySQL con utenti, campagne, sessioni e ordini, query SQL e tre dashboard Power BI su dati simulati.</p>
+                </div>
+                <div class="pc-row">
+                  <h4>Indicazioni emerse</h4>
+                  <p>Dalle dashboard si leggono tasso di conversione, sessioni e fatturato per campagna e andamento degli iscritti alla newsletter: per i più giovani la <strong>qualità da sola non basta</strong>, i prodotti devono essere facili da capire e da ordinare.</p>
+                </div>
+                <div class="pc-row">
+                  <h4>Cosa migliorerei</h4>
+                  <p>Verificare indicazioni e obiettivi con <strong>dati reali</strong> dell’azienda o interviste a clienti giovani, invece che solo su dati simulati.</p>
+                </div>
+              </div>
+              <div class="pc-materials">
+                <button class="pc-material pc-material--primary" type="button" data-doc="modena-pres">
+                  <strong>Presentazione finale <small>· 22 pagine</small></strong>
+                  <span>Analisi, dashboard Power BI e proposte di campagna per il target 18-30.</span>
+                </button>
+                <button class="pc-material" type="button" data-doc="modena-rel">
+                  <strong>Documento finale <small>· 13 pagine</small></strong>
+                  <span>La relazione del project work di gruppo, con metodo e indicazioni emerse.</span>
+                </button>
+                <button class="pc-material pc-material--details pc-details-toggle" type="button" data-details-toggle aria-expanded="false" aria-controls="dettagli-modena-food-boutique">
+                  <strong>Dettagli e gallerie <span class="toggle-sign" aria-hidden="true">+</span></strong>
+                  <span>Approfondimento sul progetto e gallerie dei documenti.</span>
+                </button>
+              </div>
             </div>
-
-            <ul class="key-data" aria-label="Numeri chiave di Modena Food Boutique">
-              <li><strong>3</strong><span>dashboard Power BI, dati simulati</span></li>
-              <li><strong>18–30</strong><span>anni, il target studiato</span></li>
-              <li><strong>35</strong><span>pagine tra presentazione e relazione</span></li>
-            </ul>
-
-            <p class="pc-insight"><strong>Indicazioni emerse dall'analisi:</strong> ai più giovani la qualità da sola non basta, i prodotti devono essere facili da capire e ordinare.</p>
-
-            <div class="pc-actions">
-              <button class="primary" type="button" data-doc="modena-pres">Sfoglia la presentazione <small>22 pagine</small></button>
-              <button type="button" data-doc="modena-rel">Relazione <small>13 pagine</small></button>
-            </div>
-
-            <details class="pc-details">
-              <summary>Dettagli, gallerie e nota sui dati</summary>
-              <div class="pc-details-body">
+          </div>
+          <div class="pc-details-panel" id="dettagli-modena-food-boutique" hidden>
+            <div class="pc-details-body">
                 <p class="honest-note">Nota: i dati mostrati nel project work sono simulati e servono a presentare il metodo di analisi. È un lavoro formativo di gruppo, non un incarico commissionato dall'azienda.</p>
                 <div class="pfr">
                   <div>
@@ -700,8 +888,7 @@
                   </figure>
                 </div>
                 <p class="gallery-hint">Presentazione e relazione si sfogliano qui nel sito, con zoom per leggere i dettagli.</p>
-              </div>
-            </details>
+            </div>
           </div>
         </article>
       </div>
@@ -1075,6 +1262,17 @@
     }
     document.querySelectorAll('[data-doc]').forEach(function (el) {
       el.addEventListener('click', function () { open(el.getAttribute('data-doc'), el); });
+    });
+    document.querySelectorAll('[data-details-toggle]').forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      btn.addEventListener('click', function () {
+        var willOpen = panel.hidden;
+        panel.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        var sign = btn.querySelector('.toggle-sign');
+        if (sign) sign.textContent = willOpen ? '–' : '+';
+      });
     });
     closeBtn.addEventListener('click', close);
     prev.addEventListener('click', function () { show(page - 1); });
